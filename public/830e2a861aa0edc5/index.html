@@ -166,10 +166,7 @@ a.pill:hover{background:var(--btn);color:var(--btn-ink) !important}
 .rsvp-title{font-family:var(--pinyon);font-size:clamp(56px,11vw,92px);line-height:1.1;margin-block:6px 12px}
 .rsvp .lead.small{font-size:14px}
 .rsvp-step{margin-top:26px}
-#rsvp-find{max-width:440px}
-.rsvp-hi{margin:0;text-align:center;font-family:var(--pinyon);font-size:clamp(34px,6vw,46px);line-height:1.2}
-.rsvp-switch{margin:0 0 8px;text-align:center}
-.linkish{border:0;background:none;padding:0;cursor:pointer;color:var(--marigold);text-decoration:underline;font-size:13px}
+.rsvp-name{width:100%;max-width:440px;margin-inline:auto}
 .rsvp-ev{margin:22px 0 0;padding:24px clamp(16px,4vw,32px) 10px;border:1px solid var(--line);background:#fff}
 .rsvp-ev legend{display:contents}
 .rsvp-ev .ev-name{display:block;text-align:center;font-family:var(--pinyon);font-size:clamp(30px,5.4vw,40px);line-height:1.2;color:var(--grape)}
@@ -654,25 +651,17 @@ input::placeholder{color:rgba(84,53,85,.45)}
     <div class="wrap">
       <article class="paper info rsvp">
         <h2 class="l-title rsvp-title">RSVP</h2>
-        <p class="lead">We would be honored to celebrate with you! Please find your name below to respond for each celebration you're invited to.</p>
+        <p class="lead">We would be honored to celebrate with you! Please respond below for each celebration you're invited to.</p>
         <p class="lead small">Kindly reply by May 15, 2027. If you have any trouble, please reach out to us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>. We're happy to help!</p>
 
-        <!-- step 1: find your name -->
-        <form id="rsvp-find" class="rsvp-step" autocomplete="off">
-          <div class="field">
-            <label for="rsvp-lookup" class="label">Your full name</label>
-            <input type="text" id="rsvp-lookup" name="lookup" placeholder="First and last name" autocomplete="name" required>
+        <!-- the form: one guest per submission; which celebrations show depends on the site version (both days or July 10 only) -->
+        <form id="rsvp-answers" class="rsvp-step" novalidate>
+          <div class="field rsvp-name">
+            <label for="rsvp-guest-name" class="label">Your full name</label>
+            <input type="text" id="rsvp-guest-name" name="guest_name" placeholder="First and last name" autocomplete="name" required>
           </div>
-          <p class="form-error" id="rsvp-find-error" role="alert" hidden></p>
-          <button type="submit" class="submit" id="rsvp-find-btn">Find my invitation</button>
-        </form>
 
-        <!-- step 2: answer per celebration -->
-        <form id="rsvp-answers" class="rsvp-step" hidden novalidate>
-          <p class="rsvp-hi">Hi, <span id="rsvp-guest"></span>!</p>
-          <p class="rsvp-switch"><button type="button" class="linkish" id="rsvp-notme">Not you? Search again</button></p>
-
-          <fieldset class="rsvp-ev" data-ev="jewish" hidden>
+          <fieldset class="rsvp-ev v-both" data-ev="jewish">
             <legend><span class="ev-name">Jewish Ceremony <span class="amp">&amp;</span> Cocktail Reception</span><span class="ev-when" data-when="jewish"></span></legend>
             <div class="q"><p class="q-text">Will you be attending?</p>
               <div class="choices"><label><input type="radio" name="jewish_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="jewish_attending" value="No"><span>No</span></label></div></div>
@@ -685,7 +674,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
             </div>
           </fieldset>
 
-          <fieldset class="rsvp-ev" data-ev="haldi" hidden>
+          <fieldset class="rsvp-ev" data-ev="haldi">
             <legend><span class="ev-name">Haldi <span class="amp">&amp;</span> Mehendi</span><span class="ev-when" data-when="haldi"></span></legend>
             <div class="q"><p class="q-text">Will you be attending?</p>
               <div class="choices"><label><input type="radio" name="haldi_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="haldi_attending" value="No"><span>No</span></label></div></div>
@@ -698,7 +687,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
             </div>
           </fieldset>
 
-          <fieldset class="rsvp-ev" data-ev="hindu" hidden>
+          <fieldset class="rsvp-ev" data-ev="hindu">
             <legend><span class="ev-name">Hindu Ceremony <span class="amp">&amp;</span> Reception</span><span class="ev-when" data-when="hindu"></span></legend>
             <div class="q"><p class="q-text">Will you be attending?</p>
               <div class="choices"><label><input type="radio" name="hindu_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="hindu_attending" value="No"><span>No</span></label></div></div>
@@ -817,58 +806,29 @@ input::placeholder{color:rgba(84,53,85,.45)}
       .then(function(){ clearTimeout(timer); sendBtn.disabled = false; sendBtn.textContent = 'Send'; });
   });
 
-  /* ---- RSVP: name lookup and answers go to the RSVP Apps Script web app (tools/rsvp-apps-script.gs). Empty = preview mode. ---- */
+  /* ---- RSVP: each submission goes to the RSVP Apps Script web app (tools/rsvp-apps-script.gs), which adds a row to the
+          "RSVP Responses" tab. Empty = preview mode. The celebrations shown follow the site version (both days, or July 10 only). ---- */
   var RSVP_ENDPOINT = '';
-  var EVENTS = {1: ['jewish', 'haldi', 'hindu'], 2: ['haldi', 'hindu']};   /* guest list version: 1 = both days, 2 = July 10 only */
+  var EVS = body.dataset.version === 'both' ? ['jewish', 'haldi', 'hindu'] : ['haldi', 'hindu'];
   var WHEN = body.dataset.version === 'may'
-    ? {jewish: '', haldi: 'Friday, May 14, 2027 · 10:00 AM', hindu: 'Friday, May 14, 2027 · 4:00 PM'}
-    : {jewish: 'Friday, July 9, 2027 · 4:30 PM', haldi: 'Saturday, July 10, 2027 · 10:00 AM', hindu: 'Saturday, July 10, 2027 · 4:00 PM'};
-  var rFind = document.getElementById('rsvp-find'), rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done');
-  var rFindErr = document.getElementById('rsvp-find-error'), rSendErr = document.getElementById('rsvp-send-error');
-  var rGuest = null;
+    ? {haldi: 'Friday, May 14, 2027 \u00b7 10:00 AM', hindu: 'Friday, May 14, 2027 \u00b7 4:00 PM'}
+    : {jewish: 'Friday, July 9, 2027 \u00b7 4:30 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:00 PM'};
+  var rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done'), rSendErr = document.getElementById('rsvp-send-error');
   if (!RSVP_ENDPOINT) document.getElementById('rsvp-preview-note').hidden = false;
-  function rsvpCall(data){
-    var ctl = ('AbortController' in window) ? new AbortController() : null, timer = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : 0;
-    return fetch(RSVP_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined})
-      .then(function(r){ clearTimeout(timer); return r.json(); });
-  }
-  function showStep(el){ [rFind, rAns, rDone].forEach(function(s){ s.hidden = s !== el; }); document.getElementById('p-rsvp').scrollIntoView({block: 'start'}); }
+  rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when] || ''; });
   function syncIfYes(){
-    rAns.querySelectorAll('.if-yes').forEach(function(box){
-      var on = rAns.elements[box.dataset.for] && rAns.elements[box.dataset.for].value === 'Yes';
-      box.hidden = !on;
-    });
+    rAns.querySelectorAll('.if-yes').forEach(function(box){ box.hidden = !(rAns.elements[box.dataset.for] && rAns.elements[box.dataset.for].value === 'Yes'); });
   }
-  function startAnswers(g){
-    rGuest = g; rAns.reset(); rSendErr.hidden = true;
-    document.getElementById('rsvp-guest').textContent = g.name;
-    var evs = EVENTS[g.version] || EVENTS[2];
-    rAns.querySelectorAll('.rsvp-ev').forEach(function(fs){ fs.hidden = evs.indexOf(fs.dataset.ev) < 0; });
-    rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when]; });
-    syncIfYes(); showStep(rAns);
-  }
+  syncIfYes();
   rAns.addEventListener('change', syncIfYes);
-  rFind.addEventListener('submit', function(e){
-    e.preventDefault(); rFindErr.hidden = true;
-    var name = rFind.elements.lookup.value.trim().replace(/\s+/g, ' ');
-    if (name.length < 3) return;
-    if (!RSVP_ENDPOINT){ startAnswers({name: name, version: body.dataset.version === 'both' ? 1 : 2}); return; }
-    var btn = document.getElementById('rsvp-find-btn'); btn.disabled = true; btn.textContent = 'Searching...';
-    rsvpCall({action: 'lookup', name: name})
-      .then(function(j){
-        if (j && j.ok && j.guest) startAnswers(j.guest);
-        else { rFindErr.innerHTML = 'We couldn’t find that name. Please enter it the way it appears on your invitation, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rFindErr.hidden = false; }
-      })
-      .catch(function(){ rFindErr.innerHTML = 'Sorry, something went wrong. Please try again, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rFindErr.hidden = false; })
-      .then(function(){ btn.disabled = false; btn.textContent = 'Find my invitation'; });
-  });
-  document.getElementById('rsvp-notme').addEventListener('click', function(){ rFind.reset(); showStep(rFind); });
-  document.getElementById('rsvp-another').addEventListener('click', function(){ rFind.reset(); showStep(rFind); document.getElementById('rsvp-lookup').focus(); });
+  function resetRsvp(){ rAns.reset(); syncIfYes(); rSendErr.hidden = true; rDone.hidden = true; rAns.hidden = false; document.getElementById('p-rsvp').scrollIntoView({block: 'start'}); document.getElementById('rsvp-guest-name').focus(); }
+  document.getElementById('rsvp-another').addEventListener('click', resetRsvp);
   rAns.addEventListener('submit', function(e){
     e.preventDefault(); rSendErr.hidden = true;
-    var data = {action: 'rsvp', name: rGuest.name, site_version: {one: 'July 10 only', may: 'May 14'}[body.dataset.version] || 'Both days', website: rAns.elements.website.value};
-    var missing = false;
-    (EVENTS[rGuest.version] || EVENTS[2]).forEach(function(ev){
+    var name = rAns.elements.guest_name.value.trim().replace(/\s+/g, ' ');
+    var data = {name: name, site_version: {one: 'July 10 only', may: 'May 14'}[body.dataset.version] || 'Both days', website: rAns.elements.website.value};
+    var missing = name.length < 2;
+    EVS.forEach(function(ev){
       var att = rAns.elements[ev + '_attending'].value;
       if (!att) missing = true;
       data[ev + '_attending'] = att;
@@ -878,17 +838,18 @@ input::placeholder{color:rgba(84,53,85,.45)}
         if (att === 'Yes' && !v) missing = true;
         data[ev + '_' + k] = v;
       });
-      var d = rAns.elements[ev + '_diet_detail'];
-      data[ev + '_diet_detail'] = (att === 'Yes' && rAns.elements[ev + '_diet'].value === 'Yes') ? d.value.trim().replace(/^=/, "'=") : '';
+      data[ev + '_diet_detail'] = (att === 'Yes' && rAns.elements[ev + '_diet'].value === 'Yes') ? rAns.elements[ev + '_diet_detail'].value.trim() : '';
     });
-    if (missing){ rSendErr.textContent = 'Please answer each question above.'; rSendErr.hidden = false; return; }
-    function done(){ document.getElementById('rsvp-done-name').textContent = 'Thank you, ' + rGuest.name.split(' ')[0] + '.'; showStep(rDone); }
+    if (missing){ rSendErr.textContent = name.length < 2 ? 'Please enter your name.' : 'Please answer each question above.'; rSendErr.hidden = false; return; }
+    function done(){ document.getElementById('rsvp-done-name').textContent = 'Thank you, ' + name.split(' ')[0] + '.'; rAns.hidden = true; rDone.hidden = false; document.getElementById('p-rsvp').scrollIntoView({block: 'start'}); }
     if (!RSVP_ENDPOINT){ done(); return; }
     var btn = document.getElementById('rsvp-send-btn'); btn.disabled = true; btn.textContent = 'Sending...';
-    rsvpCall(data)
+    var ctl = ('AbortController' in window) ? new AbortController() : null, timer = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : 0;
+    fetch(RSVP_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ return r.json(); })
       .then(function(j){ if (j && j.ok) done(); else throw 0; })
-      .catch(function(){ rSendErr.innerHTML = 'Sorry, that didn’t go through. Please try again, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rSendErr.hidden = false; })
-      .then(function(){ btn.disabled = false; btn.textContent = 'Send RSVP'; });
+      .catch(function(){ rSendErr.innerHTML = 'Sorry, that didn\u2019t go through. Please try again, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rSendErr.hidden = false; })
+      .then(function(){ clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send RSVP'; });
   });
 
   route();
