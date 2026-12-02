@@ -111,6 +111,8 @@ body[data-page="home"] #p-home,body[data-page="save-the-date"] #p-save-the-date,
 .b-head{margin:0 0 12px;text-align:center;font-family:var(--pinyon);font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.2}
 .block p{margin:0 0 12px}
 .info a{color:var(--marigold)}
+.block p>a:has(strong){text-decoration:none}
+.block p>a:has(strong) strong{text-decoration:underline;text-underline-offset:3px}
 .times,.things{margin:0 0 12px;padding-left:20px}
 .times li,.things li{margin-bottom:6px}
 .times b{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--marigold);margin-right:6px}
@@ -418,7 +420,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
       <article class="paper info">
         <span class="label">Wedding Weekend</span>
         <h2 class="l-title">Schedule</h2>
-        <p class="lead">Skylands Manor, 5 Morris Road, Ringwood, New Jersey. <span class="v-both">Two days, three celebrations.</span><span class="v-one v-may">A day of two celebrations.</span> Times may shift a little as we finalize plans; your formal invitation is the final word.</p>
+        <p class="lead">Everything is at <a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Skylands Manor</a> in Ringwood, New Jersey. Times may change a little as we finalize things.</p>
 
         <div class="v-both">
           <h3 class="day-head"><span class="l-small">Friday</span><span class="day-date">July 9, 2027</span></h3>
@@ -427,18 +429,18 @@ input::placeholder{color:rgba(84,53,85,.45)}
             <p class="ev-time">5:00 to 6:00 pm</p>
             <dl class="ev-facts">
               <div><dt>Please arrive</dt><dd>4:30 to 5:00 pm</dd></div>
-              <div><dt>Where</dt><dd>The Koi Pond, Skylands (outdoors, about a 15 minute walk from the Manor)</dd></div>
+              <div><dt>Where</dt><dd>The Koi Pond at <a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Skylands</a>, outside. It's about a 15 minute walk from the Manor.</dd></div>
               <div><dt>Parking</dt><dd>Valet at the Manor</dd></div>
             </dl>
-            <p class="ev-copy">Our Jewish ceremony takes place beneath the chuppah, a canopy open on all four sides that stands for the home we will build together, always open to family and friends. We will exchange rings and hear the Sheva Brachot, seven blessings of joy, love and peace. The ceremony ends when Jonathan breaks a glass, and everyone shouts Mazel Tov!</p>
+            <p class="ev-copy">We'll get married under a chuppah, a canopy that stands for the home we're building together. We'll exchange rings and hear the seven blessings, and at the end Jonathan will break a glass. That's your cue to yell Mazel Tov!</p>
           </section>
           <section class="event">
             <h4 class="ev-title">Cocktail Reception</h4>
             <p class="ev-time">6:00 to 9:00 pm</p>
             <dl class="ev-facts">
-              <div><dt>Where</dt><dd>The Manor, Skylands</dd></div>
+              <div><dt>Where</dt><dd>The Manor at <a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Skylands</a></dd></div>
             </dl>
-            <p class="ev-copy">Drinks, hors d'oeuvres, food stations and dessert. A return shuttle to the Crowne Plaza leaves the Manor at the end of the evening.</p>
+            <p class="ev-copy">Drinks, food and dessert. A shuttle back to the Crowne Plaza leaves at the end of the night.</p>
           </section>
         </div>
 
@@ -448,36 +450,36 @@ input::placeholder{color:rgba(84,53,85,.45)}
           <p class="ev-time">10:00 am to 12:30 pm</p>
           <dl class="ev-facts">
             <div><dt>Please arrive</dt><dd>10:00 to 10:30 am</dd></div>
-            <div><dt>Where</dt><dd>The Manor Room, Skylands</dd></div>
-            <div><dt>Parking</dt><dd>Self-parking at the venue</dd></div>
+            <div><dt>Where</dt><dd>The Manor Room at <a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Skylands</a></dd></div>
+            <div><dt>Parking</dt><dd>At the venue</dd></div>
           </dl>
-          <p class="ev-copy">We kick off the morning with Mehendi (henna), where intricate designs adorn the bride's hands and feet as an ancient symbol of love, beauty and good fortune. Every guest is invited to sit back, get their own henna done and join in the fun!</p>
-          <p class="ev-copy">The brunch also brings together two cherished Goan traditions of love and blessings. The Chuddo ceremony honors marital bliss as loved ones slip vibrant green glass bangles (chuddo) onto the bride's wrists alongside traditional gold ones. During the Tel (oil) ceremony, family and friends use mango leaves to dab fragrant coconut oil and haldi (turmeric) onto five sacred points of the body, a symbol of purity, glowing health and a bright new chapter.</p>
-          <p class="ev-copy">We can't wait to celebrate these rituals with you, surrounded by music, warm blessings and plenty of delicious Indian food!</p>
+          <p class="ev-copy">We kick off the morning with Mehendi (henna), where intricate henna designs adorn the bride's hands and feet as an ancient symbol of love, beauty and good fortune. Every guest is invited to sit back, get their own henna done and join in the fun!</p>
+          <p class="ev-copy">Our pre-wedding brunch also brings together two cherished Goan traditions of love and blessings. The Chuddo ceremony honors marital bliss as loved ones slip vibrant green glass bangles (chuddo) onto the bride's wrists alongside traditional gold ones. During the Tel (oil) ceremony, family and friends use mango leaves to dab fragrant coconut oil and haldi (turmeric) onto five sacred points of the body, symbolizing purity, glowing health and a bright new chapter.</p>
+          <p class="ev-copy">We can't wait to celebrate these heartfelt rituals with you, surrounded by music, warm blessings and plenty of delicious Indian food!</p>
         </section>
         <section class="event">
           <h4 class="ev-title">Hindu Ceremony</h4>
           <p class="ev-time">4:30 to 6:00 pm</p>
           <dl class="ev-facts">
             <div><dt>Please arrive</dt><dd>4:00 to 4:30 pm</dd></div>
-            <div><dt>Where</dt><dd>Magnolia Lane, Skylands (outdoors)</dd></div>
-            <div><dt>Parking</dt><dd>Valet at the Manor, or take the 3:45 pm shuttle from the Crowne Plaza</dd></div>
+            <div><dt>Where</dt><dd>Magnolia Lane at <a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Skylands</a>, outside</dd></div>
+            <div><dt>Parking</dt><dd>Valet at the Manor, or take the 3:45 pm shuttle from the <a href="https://maps.google.com/?q=Crowne+Plaza+Suffern-Mahwah,+3+Executive+Blvd,+Suffern,+NY+10901" target="_blank" rel="noopener">Crowne Plaza</a></dd></div>
           </dl>
-          <p class="ev-copy">Our ceremony brings together timeless Hindu rituals rooted in Goan tradition. We will take our vows with the sacred fire (Agni) as our witness, surrounded by Sanskrit chants and the guidance of our elders. We will exchange flower garlands (Varmala), seal our commitment around the sacred fire, and take the Saptapadi: seven sacred steps together, promising love, friendship and lifelong partnership. Having you there to witness our union and shower us with your blessings means the world to us.</p>
+          <p class="ev-copy">Our ceremony brings together timeless Hindu rituals rooted in Goan tradition. We will take our vows with the sacred fire (Agni) as our witness, surrounded by Sanskrit chants and the guidance of our elders. We will exchange flower garlands (Varmala), seal our commitment around the sacred fire, and take the Saptapadi, seven sacred steps together promising love, friendship and lifelong partnership. Having you there to witness our union, share in our traditions and shower us with your blessings means the world to us!</p>
         </section>
         <section class="event">
           <h4 class="ev-title">Cocktails <span class="amp">&amp;</span> Reception</h4>
           <p class="ev-time">6:00 pm until late</p>
           <dl class="ev-facts">
-            <div><dt>Cocktails</dt><dd>6:00 pm, the Manor</dd></div>
-            <div><dt>Reception</dt><dd>7:00 pm, the Ballroom</dd></div>
+            <div><dt>Cocktails</dt><dd>6:00 pm in the Manor</dd></div>
+            <div><dt>Reception</dt><dd>7:00 pm in the Ballroom</dd></div>
           </dl>
-          <p class="ev-copy">Dinner, toasts, dancing and cake. Return shuttles to the Crowne Plaza leave the Manor at 10:30 and 11:30 pm.</p>
+          <p class="ev-copy">Dinner, toasts, dancing and cake. Shuttles back to the Crowne Plaza leave at 10:30 and 11:30 pm.</p>
         </section>
         <section class="event">
           <h4 class="ev-title">After Party</h4>
           <dl class="ev-facts">
-            <div><dt>Where</dt><dd>The Crowne Plaza hotel bar</dd></div>
+            <div><dt>Where</dt><dd>The bar at the <a href="https://maps.google.com/?q=Crowne+Plaza+Suffern-Mahwah,+3+Executive+Blvd,+Suffern,+NY+10901" target="_blank" rel="noopener">Crowne Plaza</a></dd></div>
           </dl>
           <p class="ev-copy">For those who want to keep the night going, join us for a casual nightcap at the hotel bar after the reception wraps up!</p>
         </section>
@@ -494,44 +496,44 @@ input::placeholder{color:rgba(84,53,85,.45)}
 
         <section class="block">
           <h3 class="b-head">The venue</h3>
-          <p><strong>Skylands Manor</strong><br>5 Morris Road, Ringwood, NJ 07456<br><a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Open in Google Maps</a></p>
-          <p>Skylands sits inside Ringwood State Park, about an hour from New York City. For guests driving from NYC or nearby, we recommend driving straight to Skylands in your event attire. Valet parking is available for the evening events. If you have a room at the Crowne Plaza, you can check in at the end of the night.</p>
+          <p><a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener"><strong>Skylands Manor</strong><br>5 Morris Road, Ringwood, NJ 07456</a></p>
+          <p>Skylands is inside Ringwood State Park, about an hour from New York City. If you're driving in from the city or nearby, we'd suggest coming straight to Skylands dressed for the event. There's valet parking in the evenings, and if you're staying at the Crowne Plaza you can check in after.</p>
         </section>
 
         <section class="block">
           <h3 class="b-head">Shuttle <span class="amp">&amp;</span> rideshares</h3>
-          <p>Getting an Uber or Lyft <em>to</em> Skylands is easy. Getting one back at the end of the night is not: the venue is deep inside a state park and late-night rideshares are unreliable. So we have booked a complimentary return shuttle from Skylands to the Crowne Plaza Suffern-Mahwah at the end of <span class="v-both">both evenings</span><span class="v-one v-may">the evening</span>. If you plan on drinking, we recommend taking an Uber to the venue and riding our shuttle back.</p>
+          <p>Getting an Uber or Lyft to Skylands is easy. Getting one back at the end of the night is not, since the venue is deep inside a state park. So we've booked a free shuttle back to the Crowne Plaza at the end of <span class="v-both">each night</span><span class="v-one v-may">the night</span>. If you plan on drinking, take an Uber there and ride the shuttle back.</p>
           <ul class="times">
-            <li class="v-both"><b>Friday</b> Skylands to the hotel at about 9:00 and 9:50 pm</li>
-            <li><b><span class="v-both v-one">Saturday</span><span class="v-may">The wedding day</span></b> hotel to Skylands at 3:45 pm; Skylands to the hotel at 10:30 and 11:30 pm</li>
+            <li class="v-both"><b>Friday</b> Skylands to the hotel around 9:00 and 9:50 pm</li>
+            <li><b><span class="v-both v-one">Saturday</span><span class="v-may">Wedding day</span></b> hotel to Skylands at 3:45 pm, and Skylands to the hotel at 10:30 and 11:30 pm</li>
           </ul>
           <p class="tbd">Shuttle sign-up link coming soon.</p>
-          <p>If you would like more flexibility, you can book a taxi in advance. <span class="tbd">Local taxi number coming soon.</span></p>
+          <p>If you'd rather have more flexibility, you can book a taxi ahead of time. <span class="tbd">Taxi number coming soon.</span></p>
         </section>
 
         <section class="block">
           <h3 class="b-head">Where to stay</h3>
-          <p><strong>Crowne Plaza Suffern-Mahwah</strong><br>3 Executive Boulevard, Suffern, NY 10901<br>About 20 minutes from Skylands</p>
-          <p>We have a room block at a group rate, with parking included. Standard check-in is 4:00 pm. The hotel is prioritizing our block for early check-in as rooms become available, but to keep your day stress-free, we recommend arriving dressed for the event.</p>
-          <p class="tbd">Booking link and booking deadline coming soon.</p>
-          <p>If you prefer to stay elsewhere, there are plenty of hotels nearby in Mahwah and Ramsey. Choose whatever works best for your plans!</p>
+          <p><a href="https://maps.google.com/?q=Crowne+Plaza+Suffern-Mahwah,+3+Executive+Blvd,+Suffern,+NY+10901" target="_blank" rel="noopener"><strong>Crowne Plaza Suffern-Mahwah</strong><br>3 Executive Boulevard, Suffern, NY 10901</a><br>About 20 minutes from Skylands</p>
+          <p>We have a room block here, and parking is included. Check-in is at 4:00 pm. The hotel will try to get our guests in early, but we'd still recommend coming dressed for the event.</p>
+          <p class="tbd">Booking link and deadline coming soon.</p>
+          <p>If you'd rather stay somewhere else, there are lots of hotels nearby in Mahwah and Ramsey.</p>
         </section>
 
         <section class="block">
           <h3 class="b-head">Coming from out of town</h3>
-          <p><strong>By air.</strong> Newark (EWR) is the closest major airport, about 45 minutes by car. LaGuardia (LGA), JFK and New York Stewart (SWF) also work; plan on a car or rideshare from any of them.</p>
-          <p><strong>By train.</strong> NJ Transit runs from New York Penn Station (change at Secaucus) and Hoboken to Suffern and Mahwah stations, a short taxi ride from the Crowne Plaza.</p>
+          <p>Newark (EWR) is the closest airport, about 45 minutes away by car. LaGuardia, JFK and Stewart (SWF) work too.</p>
+          <p>NJ Transit trains run to Suffern and Mahwah, both a short cab ride from the hotel.</p>
         </section>
 
         <section class="block">
           <h3 class="b-head">Things to do nearby</h3>
           <ul class="things">
-            <li><strong>New Jersey Botanical Garden.</strong> The gardens around Skylands Manor, open to the public. Come early and wander.</li>
-            <li><strong>Ringwood Manor.</strong> A historic mansion and grounds a few minutes away in the same state park.</li>
-            <li><strong>Shepherd Lake.</strong> Swimming, boating and picnics in Ringwood State Park in summer.</li>
-            <li><strong>Harriman State Park <span class="amp">&amp;</span> Bear Mountain.</strong> Hiking and Hudson Valley views, about 30 minutes north.</li>
-            <li><strong>Storm King Art Center.</strong> A 500-acre outdoor sculpture park, about 45 minutes north.</li>
-            <li><strong>Woodbury Common Premium Outlets.</strong> Outlet shopping, about 25 minutes from the hotel.</li>
+            <li><a href="https://maps.google.com/?q=New+Jersey+Botanical+Garden,+Ringwood,+NJ" target="_blank" rel="noopener"><strong>New Jersey Botanical Garden</strong></a>, the gardens right around Skylands Manor</li>
+            <li><a href="https://maps.google.com/?q=Ringwood+Manor,+Ringwood,+NJ" target="_blank" rel="noopener"><strong>Ringwood Manor</strong></a>, an old mansion a few minutes down the road</li>
+            <li><a href="https://maps.google.com/?q=Shepherd+Lake,+Ringwood,+NJ" target="_blank" rel="noopener"><strong>Shepherd Lake</strong></a>, for swimming and boating in the summer</li>
+            <li><a href="https://maps.google.com/?q=Bear+Mountain+State+Park,+NY" target="_blank" rel="noopener"><strong>Harriman State Park and Bear Mountain</strong></a>, for hiking, about 30 minutes north</li>
+            <li><a href="https://maps.google.com/?q=Storm+King+Art+Center,+New+Windsor,+NY" target="_blank" rel="noopener"><strong>Storm King Art Center</strong></a>, a huge outdoor sculpture park, about 45 minutes north</li>
+            <li><a href="https://maps.google.com/?q=Woodbury+Common+Premium+Outlets,+Central+Valley,+NY" target="_blank" rel="noopener"><strong>Woodbury Common</strong></a>, for outlet shopping, about 25 minutes from the hotel</li>
           </ul>
         </section>
       </article>
@@ -546,32 +548,32 @@ input::placeholder{color:rgba(84,53,85,.45)}
         <h2 class="l-title">FAQs</h2>
         <div class="faq">
           <details><summary>When should I arrive?</summary>
-            <p class="v-both">Friday: 4:30 to 5:00 pm for the 5:00 pm Jewish ceremony. Saturday: 10:00 to 10:30 am for the brunch, and 4:00 to 4:30 pm for the 4:30 pm Hindu ceremony.</p>
-            <p class="v-one v-may">10:00 to 10:30 am for the brunch, and 4:00 to 4:30 pm for the 4:30 pm Hindu ceremony.</p></details>
-          <details><summary>Are the events indoors or outdoors?</summary>
-            <p><span class="v-both">Both ceremonies are outdoors: the Jewish ceremony at the Koi Pond and the Hindu ceremony on Magnolia Lane.</span><span class="v-one v-may">The Hindu ceremony is outdoors on Magnolia Lane.</span> The brunch, cocktails and reception are indoors at the Manor. <span class="v-both">The Koi Pond is about a 15 minute walk from the Manor, so wear shoes you can walk in on grass and garden paths.</span></p></details>
+            <p class="v-both">Friday between 4:30 and 5:00 pm. Saturday between 10:00 and 10:30 am for the brunch, and between 4:00 and 4:30 pm for the ceremony.</p>
+            <p class="v-one v-may">Between 10:00 and 10:30 am for the brunch, and between 4:00 and 4:30 pm for the ceremony.</p></details>
+          <details><summary>Is it indoors or outdoors?</summary>
+            <p><span class="v-both">Both ceremonies are outside. Everything else is inside at the Manor. The Koi Pond is about a 15 minute walk from the Manor, so wear shoes you can walk on grass in.</span><span class="v-one v-may">The ceremony is outside on Magnolia Lane. The brunch and reception are inside at the Manor.</span></p></details>
           <details><summary>What will the weather be like?</summary>
-            <p>July in northern New Jersey is usually warm and humid, with highs in the 80s and the chance of an afternoon thunderstorm. Dress for the heat, and bring a light layer for the evening. We will have fans and umbrellas at the outdoor ceremony.</p></details>
+            <p>Probably hot and humid, in the 80s, with a chance of a thunderstorm. We'll have fans and umbrellas at the ceremony. Bring a light layer for the evening.</p></details>
           <details><summary>What should I wear?</summary>
-            <p>Indian attire is warmly welcomed but never expected. <span class="tbd">More dress code details coming soon.</span></p></details>
+            <p>Indian outfits are welcome if you'd like to wear one. <span class="tbd">More on dress code soon.</span></p></details>
           <details><summary>Where do I park? Is there a shuttle?</summary>
-            <p>Valet parking is available for the evening events. A complimentary shuttle runs between Skylands and the Crowne Plaza Suffern-Mahwah. See <a href="#travel">Travel</a> for times and details.</p></details>
-          <details><summary>When is the RSVP deadline?</summary>
-            <p>Your formal invitation will include the RSVP deadline and a link to reply. If you haven't shared your mailing address yet, please add it on the <a href="#contact">Contact Information</a> page.</p></details>
+            <p>There's valet parking in the evenings, and a free shuttle between Skylands and the <a href="https://maps.google.com/?q=Crowne+Plaza+Suffern-Mahwah,+3+Executive+Blvd,+Suffern,+NY+10901" target="_blank" rel="noopener">Crowne Plaza</a>. Times are on the <a href="#travel">Travel</a> page.</p></details>
+          <details><summary>When do I need to RSVP?</summary>
+            <p>The deadline and RSVP link will be in your invitation. If you haven't sent us your address yet, add it on the <a href="#contact">Contact Information</a> page.</p></details>
           <details><summary>Do you have a registry?</summary>
-            <p>No gifts, please. Your presence and your blessings are all we could ask for.</p></details>
-          <details><summary>Can I take photos during the ceremonies?</summary>
-            <p>We are having unplugged ceremonies. Please keep phones and cameras away while we say our vows; our photographers will capture every moment and we will share the photos with you. At the brunch and reception, snap away!</p></details>
+            <p>No gifts, please. Your blessings and being there with us are all we want.</p></details>
+          <details><summary>Can I take photos?</summary>
+            <p>We're having an unplugged ceremony, so please keep your phone away while we're up there. Our photographers have it covered and we'll share the pictures. Take as many as you want at the brunch and reception.</p></details>
           <details><summary>Can I post on social media?</summary>
-            <p>Please wait for us to share first. We would love for our first photos to come from us. <span class="tbd">Hashtag coming soon.</span></p></details>
-          <details><summary>What food will be served? I have a dietary restriction.</summary>
-            <p>There will be plenty of delicious Indian food. If you have an allergy or dietary restriction, please let us know when you RSVP and we will make sure you are taken care of.</p></details>
+            <p>Please hold off until we've posted first. <span class="tbd">Hashtag coming soon.</span></p></details>
+          <details><summary>What's the food? I have a dietary restriction.</summary>
+            <p>Lots of Indian food. Let us know about any allergies or dietary restrictions when you RSVP.</p></details>
           <details><summary>Will there be a bar?</summary>
-            <p><span class="v-both">Yes, at the Friday cocktail reception and the Saturday reception.</span><span class="v-one v-may">Yes, at the cocktail hour and reception.</span> Please ride the shuttle back to the hotel if you are drinking.</p></details>
+            <p><span class="v-both">Yes, on Friday and Saturday night.</span><span class="v-one v-may">Yes, at cocktails and the reception.</span> If you're drinking, please take the shuttle back.</p></details>
           <details><summary>Is the venue accessible?</summary>
-            <p>The Manor is easy to reach from the drop-off. The ceremony sites are outdoors in the gardens<span class="v-both">, and the Koi Pond is about a 15 minute walk</span>. If you or someone in your party needs help getting around, please write to us and we will make arrangements.</p></details>
-          <details><summary>Who do I contact with questions on the day?</summary>
-            <p>Write to us any time at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>. <span class="tbd">Wedding-day contact coming soon.</span></p></details>
+            <p>The ceremonies are outside in the gardens<span class="v-both">, and the Koi Pond is about a 15 minute walk</span>. If you or someone with you needs help getting around, let us know and we'll sort it out.</p></details>
+          <details><summary>Who do I contact with questions?</summary>
+            <p>Email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>. <span class="tbd">Day-of contact coming soon.</span></p></details>
         </div>
       </article>
     </div>
