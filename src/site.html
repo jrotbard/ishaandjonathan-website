@@ -808,8 +808,8 @@ input::placeholder{color:rgba(84,53,85,.45)}
   var RSVP_ENDPOINT = '';
   var EVS = body.dataset.version === 'both' ? ['jewish', 'haldi', 'hindu'] : ['haldi', 'hindu'];
   var WHEN = body.dataset.version === 'may'
-    ? {haldi: 'Friday, May 14, 2027 \u00b7 10:00 AM', hindu: 'Friday, May 14, 2027 \u00b7 4:00 PM'}
-    : {jewish: 'Friday, July 9, 2027 \u00b7 4:30 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:00 PM'};
+    ? {haldi: 'Friday, May 14, 2027 \u00b7 10:00 AM', hindu: 'Friday, May 14, 2027 \u00b7 4:30 PM'}
+    : {jewish: 'Friday, July 9, 2027 \u00b7 5:00 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:30 PM'};
   var rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done'), rSendErr = document.getElementById('rsvp-send-error');
   if (!RSVP_ENDPOINT) document.getElementById('rsvp-preview-note').hidden = false;
   rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when] || ''; });
