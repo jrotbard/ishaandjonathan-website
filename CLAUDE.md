@@ -22,4 +22,4 @@ Static site behind a password page. No server, no framework; one small Python bu
 - Pushing does not deploy, so pushes are free. Netlify (old host) is no longer used; unlink or delete that site.
 - Fonts in `public/fonts/` are demo builds (Kaelyna Script, Billa Mount); buy the full licenses (and Ivy Mode) before guests get the link.
 - Use `agent-browser --session <name>` for previews so you do not hijack another session's browser. To preview locally: `cd public && python3 -m http.server 8000`.
-- The auto-sync launchd job (`com.jonathan.wedding-site-sync`) was turned off on 2026-09-27 because a push every 60s meant a deploy every 60s. Plist and script are still on disk; re-enable only with a much longer interval.
+- The auto-sync launchd job (`com.jonathan.wedding-site-sync`) is OFF: booted out 2026-09-27 and `launchctl disable`d 2026-12-02 (it had come back after a login and was pushing every change). Plist and script are still on disk; leave it disabled.
