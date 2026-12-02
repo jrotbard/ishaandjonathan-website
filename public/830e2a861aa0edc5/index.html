@@ -51,7 +51,7 @@ a{color:inherit}
   transform:translateX(calc(100% + 60px));visibility:hidden;transition:transform .85s cubic-bezier(.22,.8,.24,1),visibility 0s .85s}
 .nav::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,251,245,.6);pointer-events:none}
 .nav.open{transform:none;visibility:visible;transition-delay:0s,0s}
-.tabs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,9svh,72px);padding:0 16px;text-align:center}
+.tabs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,7svh,60px);padding:0 16px;text-align:center}
 .tabs a{font-family:var(--ivy);font-size:14px;line-height:1.5;letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;text-decoration:none;padding-block:6px;border-bottom:2px solid transparent;color:var(--plum);
   opacity:0;transform:translateX(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.24,1),color .2s}
 .nav.open .tabs a{opacity:1;transform:none;transition-delay:.3s,.3s,0s}
@@ -60,6 +60,7 @@ a{color:inherit}
 .nav.open .tabs a:nth-child(4){transition-delay:.6s,.6s,0s}
 .nav.open .tabs a:nth-child(5){transition-delay:.7s,.7s,0s}
 .nav.open .tabs a:nth-child(6){transition-delay:.8s,.8s,0s}
+.nav.open .tabs a:nth-child(7){transition-delay:.9s,.9s,0s}
 .tabs a:hover{border-bottom-color:rgba(59,33,64,.4)}
 .tabs a[aria-current="page"]{border-bottom-color:var(--plum)}
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(30,14,32,.28);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s,visibility 0s .6s}   /* visibility:hidden while closed: iOS 26 Safari reads the background color of fixed elements at the screen edges for its bar tint, even at opacity 0, and was tinting the bars from this */
@@ -79,7 +80,7 @@ a{color:inherit}
 /* ---------- pages ---------- */
 body[data-page="privacy"] #p-privacy,body[data-page="terms"] #p-terms{display:block}
 .page{display:none}
-body[data-page="home"] #p-home,body[data-page="save-the-date"] #p-save-the-date,body[data-page="contact"] #p-contact,body[data-page="schedule"] #p-schedule,body[data-page="travel"] #p-travel,body[data-page="faqs"] #p-faqs,body[data-page="privacy"] #p-privacy,body[data-page="terms"] #p-terms{display:block}
+body[data-page="home"] #p-home,body[data-page="save-the-date"] #p-save-the-date,body[data-page="contact"] #p-contact,body[data-page="schedule"] #p-schedule,body[data-page="travel"] #p-travel,body[data-page="faqs"] #p-faqs,body[data-page="rsvp"] #p-rsvp,body[data-page="privacy"] #p-privacy,body[data-page="terms"] #p-terms{display:block}
 
 /* paper: every message in the site sits on a sheet of paper over the block print */
 .paper{position:relative;width:100%;max-width:640px;margin-inline:auto;background:var(--paper);border:1px solid rgba(201,112,15,.55);box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 44px -24px rgba(60,40,50,.55);text-align:center;padding:clamp(30px,6vw,56px) clamp(20px,5vw,48px)}
@@ -158,6 +159,34 @@ a.pill:hover{background:var(--btn);color:var(--btn-ink) !important}
 .faq details>p,.faq-body{margin:0 0 18px;padding:0 2px;color:var(--grape-soft)}
 .faq-body p{margin:0 0 10px}
 .shops{margin:0 0 14px;padding-left:20px}
+
+/* rsvp */
+.rsvp [hidden]{display:none !important}
+.rsvp{max-width:720px}
+.rsvp-title{font-family:var(--pinyon);font-size:clamp(56px,11vw,92px);line-height:1.1;margin-block:6px 12px}
+.rsvp .lead.small{font-size:14px}
+.rsvp-step{margin-top:26px}
+#rsvp-find{max-width:440px}
+.rsvp-hi{margin:0;text-align:center;font-family:var(--pinyon);font-size:clamp(34px,6vw,46px);line-height:1.2}
+.rsvp-switch{margin:0 0 8px;text-align:center}
+.linkish{border:0;background:none;padding:0;cursor:pointer;color:var(--marigold);text-decoration:underline;font-size:13px}
+.rsvp-ev{margin:22px 0 0;padding:24px clamp(16px,4vw,32px) 10px;border:1px solid var(--line);background:#fff}
+.rsvp-ev legend{display:contents}
+.rsvp-ev .ev-name{display:block;text-align:center;font-family:var(--pinyon);font-size:clamp(30px,5.4vw,40px);line-height:1.2;color:var(--grape)}
+.rsvp-ev .ev-when{display:block;text-align:center;margin:2px 0 14px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q-text{margin:0 0 10px;color:var(--grape)}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choices label{position:relative;cursor:pointer}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices span{display:inline-block;min-width:88px;text-align:center;padding:9px 20px;border:1px solid rgba(84,53,85,.35);border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.choices input:checked+span{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.choices input:focus-visible+span{outline:2px solid var(--marigold);outline-offset:3px}
+.if-yes>input{margin-top:10px}
+.if-yes>.q:first-child{border-top:1px solid var(--line)}
+#rsvp-answers .submit{margin-top:22px}
+#rsvp-done{text-align:center}
+#rsvp-preview-note{margin-top:18px;text-align:center}
 .lead{margin:0 auto 22px;color:var(--grape-soft);max-width:46ch}
 
 /* ---------- HOME ---------- */
@@ -278,6 +307,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
     <a href="#save-the-date" data-tab="save-the-date">Save the Date</a>
     <a href="#schedule" data-tab="schedule">Schedule</a>
     <a href="#travel" data-tab="travel">Travel &amp; Stay</a>
+    <a href="#rsvp" data-tab="rsvp">RSVP</a>
     <a href="#contact" data-tab="contact">Contact Information</a>
     <a href="#faqs" data-tab="faqs">FAQs</a>
   </nav>
@@ -558,7 +588,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
             <div class="col"><p class="k">Haldi &amp; Mehendi</p><p>Guests are welcome to drive or take a rideshare. Valet will not be available, and parking is a 5-minute walk from the venue. Transportation will not be provided. Skylands Manor will be closed between the Haldi &amp; Mehendi and the Hindu Ceremony, so guests attending both should plan to return to the hotel or elsewhere in between.</p></div>
             <div class="col"><p class="k">Hindu Ceremony &amp; Reception</p><p>Guests are welcome to drive or take a rideshare to Skylands Manor, and valet will be available. At the end of the night, shuttles will bring guests back to the Crowne Plaza Suffern-Mahwah, if you choose to reserve your seat when you RSVP.</p></div>
           </div>
-          <p class="center"><span class="pill is-off" aria-disabled="true">Shuttle reservations open with the RSVP</span></p>
+          <p class="center"><a class="pill" href="#rsvp">Reserve your shuttle seat</a></p>
           <p class="center tbd">Local taxi number coming soon.</p>
         </section>
       </article>
@@ -604,7 +634,7 @@ input::placeholder{color:rgba(84,53,85,.45)}
           <details><summary>Can I bring a plus-one or my children?</summary>
             <p>We're only able to host the guests named on your invitation. If your invitation includes a plus-one or children, we can't wait to meet them!</p></details>
           <details><summary>When is the RSVP deadline?</summary>
-            <p>Please RSVP by May 15, 2027. The RSVP page will open when invitations go out.</p></details>
+            <p>Please RSVP by May 15, 2027, on the <a href="#rsvp">RSVP</a> tab.</p></details>
           <details><summary>Is there a hotel block?</summary>
             <p>Yes! Details are on the <a href="#travel">Travel &amp; Stay</a> tab.</p></details>
           <details><summary>Will there be transportation?</summary>
@@ -619,6 +649,83 @@ input::placeholder{color:rgba(84,53,85,.45)}
       </article>
     </div>
   </section>
+  <!-- RSVP: guests find their name on the guest list (via the RSVP Apps Script, see tools/rsvp-apps-script.gs), then answer for each celebration they're invited to -->
+  <section class="page" id="p-rsvp" aria-label="RSVP">
+    <div class="wrap">
+      <article class="paper info rsvp">
+        <h2 class="l-title rsvp-title">RSVP</h2>
+        <p class="lead">We would be honored to celebrate with you! Please find your name below to respond for each celebration you're invited to.</p>
+        <p class="lead small">Kindly reply by May 15, 2027. If you have any trouble, please reach out to us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>. We're happy to help!</p>
+
+        <!-- step 1: find your name -->
+        <form id="rsvp-find" class="rsvp-step" autocomplete="off">
+          <div class="field">
+            <label for="rsvp-lookup" class="label">Your full name</label>
+            <input type="text" id="rsvp-lookup" name="lookup" placeholder="First and last name" autocomplete="name" required>
+          </div>
+          <p class="form-error" id="rsvp-find-error" role="alert" hidden></p>
+          <button type="submit" class="submit" id="rsvp-find-btn">Find my invitation</button>
+        </form>
+
+        <!-- step 2: answer per celebration -->
+        <form id="rsvp-answers" class="rsvp-step" hidden novalidate>
+          <p class="rsvp-hi">Hi, <span id="rsvp-guest"></span>!</p>
+          <p class="rsvp-switch"><button type="button" class="linkish" id="rsvp-notme">Not you? Search again</button></p>
+
+          <fieldset class="rsvp-ev" data-ev="jewish" hidden>
+            <legend><span class="ev-name">Jewish Ceremony <span class="amp">&amp;</span> Cocktail Reception</span><span class="ev-when" data-when="jewish"></span></legend>
+            <div class="q"><p class="q-text">Will you be attending?</p>
+              <div class="choices"><label><input type="radio" name="jewish_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="jewish_attending" value="No"><span>No</span></label></div></div>
+            <div class="if-yes" data-for="jewish_attending">
+              <div class="q"><p class="q-text">Do you have any dietary restrictions or food allergies (such as vegetarian, vegan, gluten-free, or nut/dairy allergies)?</p>
+                <div class="choices"><label><input type="radio" name="jewish_diet" value="Yes"><span>Yes</span></label><label><input type="radio" name="jewish_diet" value="No"><span>No</span></label></div>
+                <div class="if-yes" data-for="jewish_diet"><input type="text" name="jewish_diet_detail" placeholder="Please specify"></div></div>
+              <div class="q"><p class="q-text">Will you need a shuttle back to the Crowne Plaza Suffern-Mahwah at the end of the night?</p>
+                <div class="choices"><label><input type="radio" name="jewish_shuttle" value="Yes"><span>Yes</span></label><label><input type="radio" name="jewish_shuttle" value="No"><span>No</span></label></div></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rsvp-ev" data-ev="haldi" hidden>
+            <legend><span class="ev-name">Haldi <span class="amp">&amp;</span> Mehendi</span><span class="ev-when" data-when="haldi"></span></legend>
+            <div class="q"><p class="q-text">Will you be attending?</p>
+              <div class="choices"><label><input type="radio" name="haldi_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="haldi_attending" value="No"><span>No</span></label></div></div>
+            <div class="if-yes" data-for="haldi_attending">
+              <div class="q"><p class="q-text">Would you like to have mehendi applied?</p>
+                <div class="choices"><label><input type="radio" name="haldi_mehendi" value="Yes"><span>Yes</span></label><label><input type="radio" name="haldi_mehendi" value="No"><span>No</span></label></div></div>
+              <div class="q"><p class="q-text">Do you have any dietary restrictions or food allergies (such as vegetarian, vegan, gluten-free, or nut/dairy allergies)?</p>
+                <div class="choices"><label><input type="radio" name="haldi_diet" value="Yes"><span>Yes</span></label><label><input type="radio" name="haldi_diet" value="No"><span>No</span></label></div>
+                <div class="if-yes" data-for="haldi_diet"><input type="text" name="haldi_diet_detail" placeholder="Please specify"></div></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rsvp-ev" data-ev="hindu" hidden>
+            <legend><span class="ev-name">Hindu Ceremony <span class="amp">&amp;</span> Reception</span><span class="ev-when" data-when="hindu"></span></legend>
+            <div class="q"><p class="q-text">Will you be attending?</p>
+              <div class="choices"><label><input type="radio" name="hindu_attending" value="Yes"><span>Yes</span></label><label><input type="radio" name="hindu_attending" value="No"><span>No</span></label></div></div>
+            <div class="if-yes" data-for="hindu_attending">
+              <div class="q"><p class="q-text">Do you have any dietary restrictions or food allergies (such as vegetarian, vegan, gluten-free, or nut/dairy allergies)?</p>
+                <div class="choices"><label><input type="radio" name="hindu_diet" value="Yes"><span>Yes</span></label><label><input type="radio" name="hindu_diet" value="No"><span>No</span></label></div>
+                <div class="if-yes" data-for="hindu_diet"><input type="text" name="hindu_diet_detail" placeholder="Please specify"></div></div>
+              <div class="q"><p class="q-text">Will you need a shuttle back to the Crowne Plaza Suffern-Mahwah at the end of the night?</p>
+                <div class="choices"><label><input type="radio" name="hindu_shuttle" value="Yes"><span>Yes</span></label><label><input type="radio" name="hindu_shuttle" value="No"><span>No</span></label></div></div>
+            </div>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="form-error" id="rsvp-send-error" role="alert" hidden></p>
+          <button type="submit" class="submit" id="rsvp-send-btn">Send RSVP</button>
+        </form>
+
+        <!-- step 3: thank you -->
+        <div class="thanks rsvp-step" id="rsvp-done" hidden role="status">
+          <p class="t-name" id="rsvp-done-name"></p>
+          <p class="t-copy">We've got your RSVP. If anything changes, just come back and send it again before May 15.</p>
+          <p><button type="button" class="pill" id="rsvp-another">RSVP for someone else in your party</button></p>
+        </div>
+        <p class="form-note" id="rsvp-preview-note" hidden>Preview: RSVPs aren't saved yet.</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -630,8 +737,8 @@ input::placeholder{color:rgba(84,53,85,.45)}
 (function(){
   var html = document.documentElement, body = document.body;
   var nav = document.getElementById('nav'), frame = document.getElementById('std-frame');
-  var PAGES = ['home', 'save-the-date', 'schedule', 'travel', 'contact', 'faqs', 'privacy', 'terms'];
-  var TITLES = {home: 'Isha & Jonathan', 'save-the-date': 'Save the Date | Isha & Jonathan', schedule: 'Schedule | Isha & Jonathan', travel: 'Travel & Stay | Isha & Jonathan', contact: 'Contact Information | Isha & Jonathan', faqs: 'FAQs | Isha & Jonathan', privacy: 'Privacy Policy | Isha & Jonathan', terms: 'Terms of Service | Isha & Jonathan'};
+  var PAGES = ['home', 'save-the-date', 'schedule', 'travel', 'faqs', 'rsvp', 'contact', 'privacy', 'terms'];
+  var TITLES = {home: 'Isha & Jonathan', 'save-the-date': 'Save the Date | Isha & Jonathan', schedule: 'Schedule | Isha & Jonathan', travel: 'Travel & Stay | Isha & Jonathan', contact: 'Contact Information | Isha & Jonathan', faqs: 'FAQs | Isha & Jonathan', rsvp: 'RSVP | Isha & Jonathan', privacy: 'Privacy Policy | Isha & Jonathan', terms: 'Terms of Service | Isha & Jonathan'};
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* sidebar: opened and closed by the round menu button on every page; choosing a tab, clicking outside it or pressing Escape also closes it */
@@ -655,7 +762,6 @@ input::placeholder{color:rgba(84,53,85,.45)}
   }, {passive: true});
   function route(){
     var h = (location.hash || '#home').slice(1);
-    if (h === 'rsvp') h = 'contact';  /* old link */
     if (PAGES.indexOf(h) < 0) h = 'home';
     body.dataset.page = h;
     document.title = TITLES[h];
@@ -709,6 +815,80 @@ input::placeholder{color:rgba(84,53,85,.45)}
       .then(function(j){ if (j && j.ok) showThanks(name); else throw 0; })
       .catch(function(){ formError.hidden = false; })
       .then(function(){ clearTimeout(timer); sendBtn.disabled = false; sendBtn.textContent = 'Send'; });
+  });
+
+  /* ---- RSVP: name lookup and answers go to the RSVP Apps Script web app (tools/rsvp-apps-script.gs). Empty = preview mode. ---- */
+  var RSVP_ENDPOINT = '';
+  var EVENTS = {1: ['jewish', 'haldi', 'hindu'], 2: ['haldi', 'hindu']};   /* guest list version: 1 = both days, 2 = July 10 only */
+  var WHEN = body.dataset.version === 'may'
+    ? {jewish: '', haldi: 'Friday, May 14, 2027 · 10:00 AM', hindu: 'Friday, May 14, 2027 · 4:00 PM'}
+    : {jewish: 'Friday, July 9, 2027 · 4:30 PM', haldi: 'Saturday, July 10, 2027 · 10:00 AM', hindu: 'Saturday, July 10, 2027 · 4:00 PM'};
+  var rFind = document.getElementById('rsvp-find'), rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done');
+  var rFindErr = document.getElementById('rsvp-find-error'), rSendErr = document.getElementById('rsvp-send-error');
+  var rGuest = null;
+  if (!RSVP_ENDPOINT) document.getElementById('rsvp-preview-note').hidden = false;
+  function rsvpCall(data){
+    var ctl = ('AbortController' in window) ? new AbortController() : null, timer = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : 0;
+    return fetch(RSVP_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ clearTimeout(timer); return r.json(); });
+  }
+  function showStep(el){ [rFind, rAns, rDone].forEach(function(s){ s.hidden = s !== el; }); document.getElementById('p-rsvp').scrollIntoView({block: 'start'}); }
+  function syncIfYes(){
+    rAns.querySelectorAll('.if-yes').forEach(function(box){
+      var on = rAns.elements[box.dataset.for] && rAns.elements[box.dataset.for].value === 'Yes';
+      box.hidden = !on;
+    });
+  }
+  function startAnswers(g){
+    rGuest = g; rAns.reset(); rSendErr.hidden = true;
+    document.getElementById('rsvp-guest').textContent = g.name;
+    var evs = EVENTS[g.version] || EVENTS[2];
+    rAns.querySelectorAll('.rsvp-ev').forEach(function(fs){ fs.hidden = evs.indexOf(fs.dataset.ev) < 0; });
+    rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when]; });
+    syncIfYes(); showStep(rAns);
+  }
+  rAns.addEventListener('change', syncIfYes);
+  rFind.addEventListener('submit', function(e){
+    e.preventDefault(); rFindErr.hidden = true;
+    var name = rFind.elements.lookup.value.trim().replace(/\s+/g, ' ');
+    if (name.length < 3) return;
+    if (!RSVP_ENDPOINT){ startAnswers({name: name, version: body.dataset.version === 'both' ? 1 : 2}); return; }
+    var btn = document.getElementById('rsvp-find-btn'); btn.disabled = true; btn.textContent = 'Searching...';
+    rsvpCall({action: 'lookup', name: name})
+      .then(function(j){
+        if (j && j.ok && j.guest) startAnswers(j.guest);
+        else { rFindErr.innerHTML = 'We couldn’t find that name. Please enter it the way it appears on your invitation, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rFindErr.hidden = false; }
+      })
+      .catch(function(){ rFindErr.innerHTML = 'Sorry, something went wrong. Please try again, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rFindErr.hidden = false; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Find my invitation'; });
+  });
+  document.getElementById('rsvp-notme').addEventListener('click', function(){ rFind.reset(); showStep(rFind); });
+  document.getElementById('rsvp-another').addEventListener('click', function(){ rFind.reset(); showStep(rFind); document.getElementById('rsvp-lookup').focus(); });
+  rAns.addEventListener('submit', function(e){
+    e.preventDefault(); rSendErr.hidden = true;
+    var data = {action: 'rsvp', name: rGuest.name, site_version: {one: 'July 10 only', may: 'May 14'}[body.dataset.version] || 'Both days', website: rAns.elements.website.value};
+    var missing = false;
+    (EVENTS[rGuest.version] || EVENTS[2]).forEach(function(ev){
+      var att = rAns.elements[ev + '_attending'].value;
+      if (!att) missing = true;
+      data[ev + '_attending'] = att;
+      ['diet', 'mehendi', 'shuttle'].forEach(function(k){
+        var f = rAns.elements[ev + '_' + k]; if (!f) return;
+        var v = att === 'Yes' ? f.value : '';
+        if (att === 'Yes' && !v) missing = true;
+        data[ev + '_' + k] = v;
+      });
+      var d = rAns.elements[ev + '_diet_detail'];
+      data[ev + '_diet_detail'] = (att === 'Yes' && rAns.elements[ev + '_diet'].value === 'Yes') ? d.value.trim().replace(/^=/, "'=") : '';
+    });
+    if (missing){ rSendErr.textContent = 'Please answer each question above.'; rSendErr.hidden = false; return; }
+    function done(){ document.getElementById('rsvp-done-name').textContent = 'Thank you, ' + rGuest.name.split(' ')[0] + '.'; showStep(rDone); }
+    if (!RSVP_ENDPOINT){ done(); return; }
+    var btn = document.getElementById('rsvp-send-btn'); btn.disabled = true; btn.textContent = 'Sending...';
+    rsvpCall(data)
+      .then(function(j){ if (j && j.ok) done(); else throw 0; })
+      .catch(function(){ rSendErr.innerHTML = 'Sorry, that didn’t go through. Please try again, or email us at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>.'; rSendErr.hidden = false; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Send RSVP'; });
   });
 
   route();
