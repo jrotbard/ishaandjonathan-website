@@ -35,8 +35,7 @@ button{font:inherit;color:inherit}
 ::selection{background:var(--grape);color:var(--blush)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
 [data-version="both"] .v-one{display:none !important}
-[data-version="one"] .v-both,[data-version="may"] .v-both{display:none !important}
-[data-version="both"] .v-may,[data-version="one"] .v-may,[data-version="may"] .v-one{display:none !important}
+[data-version="one"] .v-both{display:none !important}
 .label{font-family:var(--caps);font-size:12px;font-weight:400;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--marigold)}
 .amp{font-family:var(--didone);font-style:italic;color:var(--marigold)}
 
@@ -264,7 +263,7 @@ body.petals-on .petals{display:block}
       <span class="label meet">Meet us at</span>
       <p class="place">Skylands Manor</p>
       <span class="label town">Ringwood, New Jersey</span>
-      <p class="on"><span class="v-both">July 9 <span class="amp">&amp;</span> 10, 2027</span><span class="v-one">July 10, 2027</span><span class="v-may">May 14, 2027</span></p>
+      <p class="on"><span class="v-both">July 9 <span class="amp">&amp;</span> 10, 2027</span><span class="v-one">July 10, 2027</span></p>
       <span class="formal">Formal invitation to follow</span>
       <figure class="venue"><img src="../img/skylands-venue.webp" alt="The stone entrance of Skylands Manor with ivy-covered towers" width="960" height="640" loading="lazy"></figure>
       <button type="button" class="cue" id="cue"><span class="label">Scroll</span><i aria-hidden="true">&darr;</i></button>
@@ -429,8 +428,7 @@ body.petals-on .petals{display:block}
   /* per version: countdown target (midnight Eastern, UTC-4 in summer), Google Calendar dates, Apple Calendar file */
   var VERSIONS = {
     both: {target: Date.UTC(2027, 6, 9, 4, 0, 0),  gcal: '20270709/20270711', ics: '../cal/isha-jonathan-wedding.ics'},
-    one:  {target: Date.UTC(2027, 6, 10, 4, 0, 0), gcal: '20270710/20270711', ics: '../cal/isha-jonathan-wedding-july10.ics'},
-    may:  {target: Date.UTC(2027, 4, 14, 4, 0, 0), gcal: '20270514/20270515', ics: '../cal/isha-jonathan-wedding-may14.ics'}
+    one:  {target: Date.UTC(2027, 6, 10, 4, 0, 0), gcal: '20270710/20270711', ics: '../cal/isha-jonathan-wedding-july10.ics'}
   };
   var version = 'both';
   var el = {d: document.getElementById('cd-days'), h: document.getElementById('cd-hours'), m: document.getElementById('cd-mins'), s: document.getElementById('cd-secs')};
@@ -444,7 +442,7 @@ body.petals-on .petals{display:block}
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---- guest version (both days, July 10 only, or May 14), from <body data-version> ---- */
+  /* ---- guest version (both days or July 10 only), from <body data-version> ---- */
   function calHref(v){
     var dates = VERSIONS[v].gcal;
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Isha & Jonathan's Wedding") +
