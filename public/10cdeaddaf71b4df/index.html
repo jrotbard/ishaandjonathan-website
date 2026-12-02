@@ -37,8 +37,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 ::selection{background:var(--grape);color:var(--blush)}
 :focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
-[data-version="both"] .v-one{display:none !important}
-[data-version="one"] .v-both,[data-version="may"] .v-both{display:none !important}
+/* version-only content: an element tagged v-both / v-one / v-may shows only in the versions it is tagged for */
+[data-version="both"] :is(.v-one,.v-may):not(.v-both){display:none !important}
+[data-version="one"] :is(.v-both,.v-may):not(.v-one){display:none !important}
+[data-version="may"] :is(.v-both,.v-one):not(.v-may){display:none !important}
 .label{font-family:var(--ivy);font-size:12px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--marigold)}
 .amp{font-family:var(--billa);color:var(--marigold)}
 .btn{display:inline-block;padding:16px 28px;padding-inline:calc(28px + .2em) 28px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);font-family:var(--ivy);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
@@ -83,7 +85,41 @@ body[data-page="home"] #p-home,body[data-page="save-the-date"] #p-save-the-date,
 .l-small{display:block;font-family:var(--billa);font-size:clamp(34px,7vw,50px);line-height:1.5;margin-bottom:.15em;color:var(--marigold)}
 .l-title{margin:0;font-family:var(--kael);font-weight:400;font-size:clamp(46px,10.5vw,80px);line-height:1.3}
 .soon{min-height:100svh;margin:0;display:grid;place-items:center;padding:0 16px;font-family:var(--kael);font-weight:400;font-size:clamp(48px,11vw,96px);line-height:1.3;text-align:center;color:var(--grape);text-shadow:0 0 16px var(--cream),0 0 32px var(--cream),0 0 48px var(--cream)}
-body:is([data-page="schedule"],[data-page="travel"],[data-page="faqs"]) .site-foot{display:none}
+
+/* ---------- SCHEDULE / TRAVEL / FAQS ---------- */
+.info{max-width:720px}
+#p-schedule .l-title,#p-travel .l-title,#p-faqs .l-title{font-family:var(--pinyon);font-size:clamp(46px,9.4vw,72px);line-height:1.15;margin-block:10px 14px}
+.info .lead{max-width:52ch}
+.day-head{margin:44px 0 6px;display:flex;flex-direction:column;align-items:center;font-weight:400}
+.day-head .l-small{margin-bottom:0}
+.day-date{font-family:var(--ivy);font-size:13px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--grape-soft)}
+.day-head::after{content:"";display:block;width:64px;height:1px;margin-top:16px;background:rgba(201,112,15,.55)}
+.event{margin:26px 0 0;padding:26px clamp(14px,4vw,32px) 28px;border:1px solid var(--line);background:#fff;text-align:left}
+.ev-title{margin:0;text-align:center;font-family:var(--pinyon);font-weight:400;font-size:clamp(32px,6.6vw,44px);line-height:1.2;color:var(--grape)}
+.ev-time{margin:4px 0 16px;text-align:center;font-family:var(--ivy);font-size:13px;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:var(--marigold)}
+.ev-facts{margin:0 0 16px;display:grid;gap:6px;padding:14px 0;border-block:1px solid var(--line)}
+.ev-facts div{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.ev-facts dt{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold);padding-top:3px}
+.ev-facts dd{margin:0}
+@media (max-width:480px){ .ev-facts div{grid-template-columns:1fr;gap:0} }
+.ev-copy{margin:0 0 12px;color:var(--grape-soft)}
+.ev-copy:last-child{margin-bottom:0}
+.block{text-align:left;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.block:first-of-type{border-top:0;padding-top:4px}
+.b-head{margin:0 0 12px;text-align:center;font-family:var(--pinyon);font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.2}
+.block p{margin:0 0 12px}
+.info a{color:var(--marigold)}
+.times,.things{margin:0 0 12px;padding-left:20px}
+.times li,.things li{margin-bottom:6px}
+.times b{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--marigold);margin-right:6px}
+.tbd{font-style:italic;color:var(--grape-soft)}
+.faq{text-align:left;margin-top:18px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 2px;position:relative;font-size:16px;color:var(--grape)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;color:var(--marigold);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 16px;padding:0 2px;color:var(--grape-soft)}
 .lead{margin:0 auto 22px;color:var(--grape-soft);max-width:46ch}
 
 /* ---------- HOME ---------- */
@@ -374,10 +410,172 @@ input::placeholder{color:rgba(84,53,85,.45)}
     </div>
   </section>
 
-  <!-- SCHEDULE, TRAVEL, FAQS: coming soon -->
-  <section class="page" id="p-schedule" aria-label="Schedule"><h2 class="soon">Coming soon</h2></section>
-  <section class="page" id="p-travel" aria-label="Travel"><h2 class="soon">Coming soon</h2></section>
-  <section class="page" id="p-faqs" aria-label="Frequently asked questions"><h2 class="soon">Coming soon</h2></section>
+  <!-- SCHEDULE -->
+  <section class="page" id="p-schedule" aria-label="Schedule">
+    <div class="wrap">
+      <article class="paper info">
+        <span class="label">Wedding Weekend</span>
+        <h2 class="l-title">Schedule</h2>
+        <p class="lead">Skylands Manor, 5 Morris Road, Ringwood, New Jersey. <span class="v-both">Two days, three celebrations.</span><span class="v-one v-may">A day of two celebrations.</span> Times may shift a little as we finalize plans; your formal invitation is the final word.</p>
+
+        <div class="v-both">
+          <h3 class="day-head"><span class="l-small">Friday</span><span class="day-date">July 9, 2027</span></h3>
+          <section class="event">
+            <h4 class="ev-title">Jewish Ceremony</h4>
+            <p class="ev-time">5:00 to 6:00 pm</p>
+            <dl class="ev-facts">
+              <div><dt>Please arrive</dt><dd>4:30 to 5:00 pm</dd></div>
+              <div><dt>Where</dt><dd>The Koi Pond, Skylands (outdoors, about a 15 minute walk from the Manor)</dd></div>
+              <div><dt>Parking</dt><dd>Valet at the Manor</dd></div>
+              <div><dt>Attire</dt><dd>Please avoid wearing white</dd></div>
+            </dl>
+            <p class="ev-copy">Our Jewish ceremony takes place beneath the chuppah, a canopy open on all four sides that stands for the home we will build together, always open to family and friends. We will exchange rings and hear the Sheva Brachot, seven blessings of joy, love and peace. The ceremony ends when Jonathan breaks a glass, and everyone shouts Mazel Tov!</p>
+          </section>
+          <section class="event">
+            <h4 class="ev-title">Cocktail Reception</h4>
+            <p class="ev-time">6:00 to 9:00 pm</p>
+            <dl class="ev-facts">
+              <div><dt>Where</dt><dd>The Manor, Skylands</dd></div>
+            </dl>
+            <p class="ev-copy">Drinks, hors d'oeuvres, food stations and dessert. A return shuttle to the Crowne Plaza leaves the Manor at the end of the evening.</p>
+          </section>
+        </div>
+
+        <h3 class="day-head"><span class="l-small"><span class="v-both v-one">Saturday</span><span class="v-may">Friday</span></span><span class="day-date"><span class="v-both v-one">July 10, 2027</span><span class="v-may">May 14, 2027</span></span></h3>
+        <section class="event">
+          <h4 class="ev-title">Henna, Haldi <span class="amp">&amp;</span> Bangles Brunch</h4>
+          <p class="ev-time">10:00 am to 12:30 pm</p>
+          <dl class="ev-facts">
+            <div><dt>Please arrive</dt><dd>10:00 to 10:30 am</dd></div>
+            <div><dt>Where</dt><dd>The Manor Room, Skylands</dd></div>
+            <div><dt>Parking</dt><dd>Self-parking at the venue</dd></div>
+          </dl>
+          <p class="ev-copy">We kick off the morning with Mehendi (henna), where intricate designs adorn the bride's hands and feet as an ancient symbol of love, beauty and good fortune. Every guest is invited to sit back, get their own henna done and join in the fun!</p>
+          <p class="ev-copy">The brunch also brings together two cherished Goan traditions of love and blessings. The Chuddo ceremony honors marital bliss as loved ones slip vibrant green glass bangles (chuddo) onto the bride's wrists alongside traditional gold ones. During the Tel (oil) ceremony, family and friends use mango leaves to dab fragrant coconut oil and haldi (turmeric) onto five sacred points of the body, a symbol of purity, glowing health and a bright new chapter.</p>
+          <p class="ev-copy">We can't wait to celebrate these rituals with you, surrounded by music, warm blessings and plenty of delicious Indian food!</p>
+        </section>
+        <section class="event">
+          <h4 class="ev-title">Hindu Ceremony</h4>
+          <p class="ev-time">4:30 to 6:00 pm</p>
+          <dl class="ev-facts">
+            <div><dt>Please arrive</dt><dd>4:00 to 4:30 pm</dd></div>
+            <div><dt>Where</dt><dd>Magnolia Lane, Skylands (outdoors)</dd></div>
+            <div><dt>Parking</dt><dd>Valet at the Manor, or take the 3:45 pm shuttle from the Crowne Plaza</dd></div>
+            <div><dt>Attire</dt><dd>Please avoid wearing red</dd></div>
+          </dl>
+          <p class="ev-copy">Our ceremony brings together timeless Hindu rituals rooted in Goan tradition. We will take our vows with the sacred fire (Agni) as our witness, surrounded by Sanskrit chants and the guidance of our elders. We will exchange flower garlands (Varmala), seal our commitment around the sacred fire, and take the Saptapadi: seven sacred steps together, promising love, friendship and lifelong partnership. Having you there to witness our union and shower us with your blessings means the world to us.</p>
+        </section>
+        <section class="event">
+          <h4 class="ev-title">Cocktails <span class="amp">&amp;</span> Reception</h4>
+          <p class="ev-time">6:00 pm until late</p>
+          <dl class="ev-facts">
+            <div><dt>Cocktails</dt><dd>6:00 pm, the Manor</dd></div>
+            <div><dt>Reception</dt><dd>7:00 pm, the Ballroom</dd></div>
+          </dl>
+          <p class="ev-copy">Dinner, toasts, dancing and cake. Return shuttles to the Crowne Plaza leave the Manor at 10:30 and 11:30 pm.</p>
+        </section>
+        <section class="event">
+          <h4 class="ev-title">After Party</h4>
+          <dl class="ev-facts">
+            <div><dt>Where</dt><dd>The Crowne Plaza hotel bar</dd></div>
+          </dl>
+          <p class="ev-copy">For those who want to keep the night going, join us for a casual nightcap at the hotel bar after the reception wraps up!</p>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="page" id="p-travel" aria-label="Travel">
+    <div class="wrap">
+      <article class="paper info">
+        <span class="label">Getting There</span>
+        <h2 class="l-title">Travel</h2>
+
+        <section class="block">
+          <h3 class="b-head">The venue</h3>
+          <p><strong>Skylands Manor</strong><br>5 Morris Road, Ringwood, NJ 07456<br><a href="https://maps.google.com/?q=Skylands+Manor,+5+Morris+Rd,+Ringwood,+NJ+07456" target="_blank" rel="noopener">Open in Google Maps</a></p>
+          <p>Skylands sits inside Ringwood State Park, about an hour from New York City. For guests driving from NYC or nearby, we recommend driving straight to Skylands in your event attire. Valet parking is available for the evening events. If you have a room at the Crowne Plaza, you can check in at the end of the night.</p>
+        </section>
+
+        <section class="block">
+          <h3 class="b-head">Shuttle <span class="amp">&amp;</span> rideshares</h3>
+          <p>Getting an Uber or Lyft <em>to</em> Skylands is easy. Getting one back at the end of the night is not: the venue is deep inside a state park and late-night rideshares are unreliable. So we have booked a complimentary return shuttle from Skylands to the Crowne Plaza Suffern-Mahwah at the end of <span class="v-both">both evenings</span><span class="v-one v-may">the evening</span>. If you plan on drinking, we recommend taking an Uber to the venue and riding our shuttle back.</p>
+          <ul class="times">
+            <li class="v-both"><b>Friday</b> Skylands to the hotel at about 9:00 and 9:50 pm</li>
+            <li><b><span class="v-both v-one">Saturday</span><span class="v-may">The wedding day</span></b> hotel to Skylands at 3:45 pm; Skylands to the hotel at 10:30 and 11:30 pm</li>
+          </ul>
+          <p class="tbd">Shuttle sign-up link coming soon.</p>
+          <p>If you would like more flexibility, you can book a taxi in advance. <span class="tbd">Local taxi number coming soon.</span></p>
+        </section>
+
+        <section class="block">
+          <h3 class="b-head">Where to stay</h3>
+          <p><strong>Crowne Plaza Suffern-Mahwah</strong><br>3 Executive Boulevard, Suffern, NY 10901<br>About 20 minutes from Skylands</p>
+          <p>We have a room block at a group rate, with parking included. Standard check-in is 4:00 pm. The hotel is prioritizing our block for early check-in as rooms become available, but to keep your day stress-free, we recommend arriving dressed for the event.</p>
+          <p class="tbd">Booking link and booking deadline coming soon.</p>
+          <p>If you prefer to stay elsewhere, there are plenty of hotels nearby in Mahwah and Ramsey. Choose whatever works best for your plans!</p>
+        </section>
+
+        <section class="block">
+          <h3 class="b-head">Coming from out of town</h3>
+          <p><strong>By air.</strong> Newark (EWR) is the closest major airport, about 45 minutes by car. LaGuardia (LGA), JFK and New York Stewart (SWF) also work; plan on a car or rideshare from any of them.</p>
+          <p><strong>By train.</strong> NJ Transit runs from New York Penn Station (change at Secaucus) and Hoboken to Suffern and Mahwah stations, a short taxi ride from the Crowne Plaza.</p>
+        </section>
+
+        <section class="block">
+          <h3 class="b-head">Things to do nearby</h3>
+          <ul class="things">
+            <li><strong>New Jersey Botanical Garden.</strong> The gardens around Skylands Manor, open to the public. Come early and wander.</li>
+            <li><strong>Ringwood Manor.</strong> A historic mansion and grounds a few minutes away in the same state park.</li>
+            <li><strong>Shepherd Lake.</strong> Swimming, boating and picnics in Ringwood State Park in summer.</li>
+            <li><strong>Harriman State Park <span class="amp">&amp;</span> Bear Mountain.</strong> Hiking and Hudson Valley views, about 30 minutes north.</li>
+            <li><strong>Storm King Art Center.</strong> A 500-acre outdoor sculpture park, about 45 minutes north.</li>
+            <li><strong>Woodbury Common Premium Outlets.</strong> Outlet shopping, about 25 minutes from the hotel.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQS -->
+  <section class="page" id="p-faqs" aria-label="Frequently asked questions">
+    <div class="wrap">
+      <article class="paper info">
+        <span class="label">Good to Know</span>
+        <h2 class="l-title">FAQs</h2>
+        <div class="faq">
+          <details><summary>When should I arrive?</summary>
+            <p class="v-both">Friday: 4:30 to 5:00 pm for the 5:00 pm Jewish ceremony. Saturday: 10:00 to 10:30 am for the brunch, and 4:00 to 4:30 pm for the 4:30 pm Hindu ceremony.</p>
+            <p class="v-one v-may">10:00 to 10:30 am for the brunch, and 4:00 to 4:30 pm for the 4:30 pm Hindu ceremony.</p></details>
+          <details><summary>Are the events indoors or outdoors?</summary>
+            <p><span class="v-both">Both ceremonies are outdoors: the Jewish ceremony at the Koi Pond and the Hindu ceremony on Magnolia Lane.</span><span class="v-one v-may">The Hindu ceremony is outdoors on Magnolia Lane.</span> The brunch, cocktails and reception are indoors at the Manor. <span class="v-both">The Koi Pond is about a 15 minute walk from the Manor, so wear shoes you can walk in on grass and garden paths.</span></p></details>
+          <details><summary>What will the weather be like?</summary>
+            <p>July in northern New Jersey is usually warm and humid, with highs in the 80s and the chance of an afternoon thunderstorm. Dress for the heat, and bring a light layer for the evening. We will have fans and umbrellas at the outdoor ceremony.</p></details>
+          <details><summary>What should I wear?</summary>
+            <p><span class="v-both">For the Jewish ceremony, please avoid white. </span>For the Hindu ceremony, please avoid red, which is traditionally worn by the bride. Indian attire is warmly welcomed but never expected. <span class="tbd">More dress code details coming soon.</span></p></details>
+          <details><summary>Where do I park? Is there a shuttle?</summary>
+            <p>Valet parking is available for the evening events. A complimentary shuttle runs between Skylands and the Crowne Plaza Suffern-Mahwah. See <a href="#travel">Travel</a> for times and details.</p></details>
+          <details><summary>When is the RSVP deadline?</summary>
+            <p>Your formal invitation will include the RSVP deadline and a link to reply. If you haven't shared your mailing address yet, please add it on the <a href="#contact">Contact Information</a> page.</p></details>
+          <details><summary>Do you have a registry?</summary>
+            <p>No gifts, please. Your presence and your blessings are all we could ask for.</p></details>
+          <details><summary>Can I take photos during the ceremonies?</summary>
+            <p>We are having unplugged ceremonies. Please keep phones and cameras away while we say our vows; our photographers will capture every moment and we will share the photos with you. At the brunch and reception, snap away!</p></details>
+          <details><summary>Can I post on social media?</summary>
+            <p>Please wait for us to share first. We would love for our first photos to come from us. <span class="tbd">Hashtag coming soon.</span></p></details>
+          <details><summary>What food will be served? I have a dietary restriction.</summary>
+            <p>There will be plenty of delicious Indian food. If you have an allergy or dietary restriction, please let us know when you RSVP and we will make sure you are taken care of.</p></details>
+          <details><summary>Will there be a bar?</summary>
+            <p><span class="v-both">Yes, at the Friday cocktail reception and the Saturday reception.</span><span class="v-one v-may">Yes, at the cocktail hour and reception.</span> Please ride the shuttle back to the hotel if you are drinking.</p></details>
+          <details><summary>Is the venue accessible?</summary>
+            <p>The Manor is easy to reach from the drop-off. The ceremony sites are outdoors in the gardens<span class="v-both">, and the Koi Pond is about a 15 minute walk</span>. If you or someone in your party needs help getting around, please write to us and we will make arrangements.</p></details>
+          <details><summary>Who do I contact with questions on the day?</summary>
+            <p>Write to us any time at <a href="mailto:ishaandjon@gmail.com">ishaandjon@gmail.com</a>. <span class="tbd">Wedding-day contact coming soon.</span></p></details>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
