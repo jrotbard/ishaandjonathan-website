@@ -1,8 +1,6 @@
-# Netlify: publish the generated site folder as is (no build step; run build.py and commit the result).
+# Netlify is NOT used any more (the site is on Cloudflare since 2026-09-28).
+# The old Netlify site may still be linked to this repo; "exit 0" tells it to skip every build,
+# so pushes cost no Netlify credits. Unlink or delete the Netlify site to remove this entirely.
 [build]
+  ignore = "exit 0"
   publish = "public"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
