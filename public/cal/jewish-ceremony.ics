@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Isha and Jonathan//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:jewish@isha-and-jonathan
+DTSTAMP:20261202T000000Z
+DTSTART:20270709T203000Z
+DTEND:20270710T010000Z
+SUMMARY:Jewish Ceremony & Cocktail Reception (Isha & Jonathan)
+LOCATION:Skylands Manor\, 5 Morris Road\, Ringwood\, NJ 07456
+DESCRIPTION:Isha & Jonathan's wedding. Details at ishaandjonathan.com
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
