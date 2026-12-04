@@ -15,9 +15,9 @@
 var RESPONSE_SHEET_ID = '1OOZpMfqQ-aw959ndk8Gk9Mqdd3e2VlBdL1mdJPZoXtU';  // Internal_Wedding Spreadsheet
 var RESPONSE_TAB = 'RSVP Responses';
 var HEADERS = ['Submitted', 'Name', 'Site version',
-  'Jewish: attending', 'Jewish: dietary', 'Jewish: dietary details', 'Jewish: shuttle',
-  'Haldi: attending', 'Haldi: mehendi', 'Haldi: dietary', 'Haldi: dietary details',
-  'Hindu: attending', 'Hindu: dietary', 'Hindu: dietary details', 'Hindu: shuttle'];
+  'Jewish: attending', 'Jewish: shuttle',
+  'Haldi: attending', 'Haldi: mehendi',
+  'Hindu: attending', 'Hindu: shuttle'];
 
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -33,9 +33,9 @@ function doPost(e) {
     var ss = SpreadsheetApp.openById(RESPONSE_SHEET_ID), sh = ss.getSheetByName(RESPONSE_TAB);
     if (!sh) { sh = ss.insertSheet(RESPONSE_TAB); sh.appendRow(HEADERS); sh.setFrozenRows(1); }
     sh.appendRow([new Date(), clean(d.name), clean(d.site_version),
-      clean(d.jewish_attending), clean(d.jewish_diet), clean(d.jewish_diet_detail), clean(d.jewish_shuttle),
-      clean(d.haldi_attending), clean(d.haldi_mehendi), clean(d.haldi_diet), clean(d.haldi_diet_detail),
-      clean(d.hindu_attending), clean(d.hindu_diet), clean(d.hindu_diet_detail), clean(d.hindu_shuttle)]);
+      clean(d.jewish_attending), clean(d.jewish_shuttle),
+      clean(d.haldi_attending), clean(d.haldi_mehendi),
+      clean(d.hindu_attending), clean(d.hindu_shuttle)]);
   } finally { lock.releaseLock(); }
   return out({ok: true});
 }
