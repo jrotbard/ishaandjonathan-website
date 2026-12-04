@@ -114,8 +114,9 @@ a.pill:hover{background:var(--btn);color:var(--btn-ink) !important}
 .jump button{padding:11px 22px;border:1px solid var(--btn);border-radius:999px;background:transparent;color:var(--btn);font-family:var(--ivy);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .jump button:hover,.jump button:focus-visible{background:var(--btn);color:var(--btn-ink)}
 .jump .amp{font-family:var(--didone);font-style:italic;text-transform:none;color:inherit}
-.ev{scroll-margin-top:24px}
-@media (max-width:520px){ .jump{flex-direction:column;align-items:stretch;max-width:320px} }
+.sec{scroll-margin-top:24px}
+.jump.four{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center}
+@media (max-width:520px){ .jump{flex-direction:column;align-items:stretch;max-width:320px} .jump.four{grid-template-columns:1fr} }
 .ev-name{margin:0 0 6px;font-family:var(--pinyon);font-weight:400;font-size:clamp(32px,4.4vw,42px);line-height:1.2;color:var(--grape)}
 .ev-when{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold)}
 .ev-when .dot{margin:0 6px}
@@ -482,8 +483,14 @@ body.petals-on .petals{display:block}
       <article class="paper info">
         <h2 class="faq-title"><span class="caps">Getting There</span><span class="script">Travel <span class="amp">&amp;</span> Stay</span></h2>
         <p class="lead">We're so grateful to everyone traveling to celebrate with us! Below you'll find everything you need for the <span class="v-both">weekend</span><span class="v-one">day</span>.</p>
+        <nav class="jump four" aria-label="Travel and stay sections">
+          <button type="button" data-jump="tr-stay">Accommodations</button>
+          <button type="button" data-jump="tr-transport">Transportation</button>
+          <button type="button" data-jump="tr-area">Getting to the Area</button>
+          <button type="button" data-jump="tr-events">Getting to the Celebrations</button>
+        </nav>
 
-        <section class="sec">
+        <section class="sec" id="tr-stay">
           <h3 class="sec-head">Accommodations</h3>
           <p class="sec-intro">Guests are welcome to stay wherever is most comfortable for them. For your convenience, we've reserved a block of rooms at the Crowne Plaza Suffern-Mahwah, and our evening shuttles will run back to this hotel.</p>
           <div class="cols">
@@ -504,12 +511,12 @@ body.petals-on .petals{display:block}
           </div>
         </section>
 
-        <section class="sec">
+        <section class="sec" id="tr-transport">
           <h3 class="sec-head">Transportation</h3>
           <p class="sec-intro">Guests are welcome to drive or take a rideshare to each celebration, but transportation details vary by event, so please review each one carefully. Rideshares can be limited in the area, especially late at night, and if you plan to enjoy a drink or two, we encourage you to reserve a seat on our evening shuttles back to the Crowne Plaza.</p>
         </section>
 
-        <section class="sec">
+        <section class="sec" id="tr-area">
           <h3 class="sec-head">Getting to the Area</h3>
           <div class="cols three">
             <div class="col"><p class="k">Plane</p><p>Newark Liberty International Airport (EWR) is the most convenient airport, about 40 minutes from the hotel. LaGuardia (LGA) and John F. Kennedy (JFK) are also options, but please allow an hour or more for traffic.</p></div>
@@ -518,7 +525,7 @@ body.petals-on .petals{display:block}
           </div>
         </section>
 
-        <section class="sec">
+        <section class="sec" id="tr-events">
           <h3 class="sec-head">Getting to <span class="amp">&amp;</span> from the Celebrations</h3>
           <div class="cols">
             <div class="col v-both"><p class="k">Jewish Ceremony &amp; Cocktail Reception</p><p>Guests are welcome to drive or take a rideshare to Skylands Manor, and valet will be available. At the end of the night, shuttles will bring guests back to the Crowne Plaza Suffern-Mahwah, if you choose to reserve your seat when you RSVP.</p></div>
