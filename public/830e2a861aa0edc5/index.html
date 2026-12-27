@@ -715,7 +715,7 @@ body.petals-on .petals{display:block}
           "RSVP Responses" tab. Empty = preview mode. The celebrations shown follow the site version (both days, or July 10 only). ---- */
   var RSVP_ENDPOINT = '';
   var EVS = body.dataset.version === 'both' ? ['jewish', 'haldi', 'hindu'] : ['haldi', 'hindu'];
-  var WHEN = {jewish: 'Friday, July 9, 2027 \u00b7 5:30 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:45 PM'};
+  var WHEN = {jewish: 'Friday, July 9, 2027 \u00b7 5:00 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:45 PM'};
   var rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done'), rSendErr = document.getElementById('rsvp-send-error');
   if (!RSVP_ENDPOINT) document.getElementById('rsvp-preview-note').hidden = false;
   rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when] || ''; });
