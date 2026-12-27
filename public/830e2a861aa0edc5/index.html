@@ -65,6 +65,16 @@ a{color:inherit}
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(30,14,32,.28);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s,visibility 0s .6s}   /* visibility:hidden while closed: iOS 26 Safari reads the background color of fixed elements at the screen edges for its bar tint, even at opacity 0, and was tinting the bars from this */
 .scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .6s,visibility 0s}
 /* menu button: white round bubble with three lines, on every page; it turns into an X while the sidebar is open */
+/* background music button (bottom right, every page) */
+.music{position:fixed;right:max(clamp(12px,2vw,22px),env(safe-area-inset-right));bottom:max(clamp(12px,2vw,22px),env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--rose);color:var(--plum);cursor:pointer;box-shadow:0 0 0 2px var(--paper),0 4px 16px -4px rgba(30,14,32,.45)}
+.music .bars{display:flex;align-items:center;gap:3px;height:18px}
+.music .bars i{display:block;width:3px;height:100%;border-radius:2px;background:currentColor;transform:scaleY(.25)}
+.music[aria-pressed="true"] .bars i{animation:music-eq .9s ease-in-out infinite}
+.music[aria-pressed="true"] .bars i:nth-child(2){animation-delay:-.3s}
+.music[aria-pressed="true"] .bars i:nth-child(3){animation-delay:-.6s}
+.music[aria-pressed="true"] .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes music-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.music[aria-pressed="true"] .bars i{animation:none;transform:scaleY(.8)}}
 .menu-btn{position:fixed;top:max(clamp(12px,2vw,22px),env(safe-area-inset-top));right:max(clamp(12px,2vw,22px),env(safe-area-inset-right));z-index:70;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--rose);color:var(--plum);cursor:pointer;box-shadow:0 0 0 2px var(--paper),0 4px 16px -4px rgba(30,14,32,.45)}
 .menu-btn:hover{color:#2A142C}
 .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;transition:transform .3s,background .3s}
@@ -311,6 +321,9 @@ body.petals-on .petals{display:block}
 </head>
 <body data-page="home" data-version="both">
 
+<!-- Background music: placeholder track, swap ../audio/placeholder-music.wav for the real song -->
+<audio id="music" loop preload="auto"><source src="../audio/placeholder-music.wav" type="audio/wav"></audio>
+<button type="button" class="music" id="music-btn" aria-pressed="false" aria-label="Play music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i aria-hidden="true"></i></button>
 <div class="scrim" id="scrim"></div>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -670,6 +683,19 @@ body.petals-on .petals{display:block}
   var PAGES = ['home', 'schedule', 'travel', 'faqs', 'rsvp', 'privacy', 'terms'];
   var TITLES = {home: 'Isha & Jonathan', schedule: 'Schedule | Isha & Jonathan', travel: 'Travel & Stay | Isha & Jonathan', faqs: 'FAQs | Isha & Jonathan', rsvp: 'RSVP | Isha & Jonathan', privacy: 'Privacy Policy | Isha & Jonathan', terms: 'Terms of Service | Isha & Jonathan'};
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  /* background music: browsers block sound until a tap, so it starts on the first tap anywhere; the button pauses and plays it */
+  var music = document.getElementById('music'), musicBtn = document.getElementById('music-btn'), fader = 0;
+  function setMusicUI(on){ musicBtn.setAttribute('aria-pressed', String(on)); musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); }
+  function playMusic(){
+    clearInterval(fader); music.volume = 0; setMusicUI(true);
+    var p = music.play();
+    if (p && p.catch) p.catch(function(){ clearInterval(fader); setMusicUI(false); });
+    fader = setInterval(function(){ music.volume = Math.min(.55, music.volume + .02); if (music.volume >= .55) clearInterval(fader); }, 60);
+  }
+  function stopMusic(){ clearInterval(fader); music.pause(); setMusicUI(false); }
+  document.addEventListener('click', function(e){ if (!musicBtn.contains(e.target)) playMusic(); }, {once: true, capture: true});
+  musicBtn.addEventListener('click', function(){ music.paused ? playMusic() : stopMusic(); });
 
   /* sidebar: opened and closed by the round menu button on every page; choosing a tab, clicking outside it or pressing Escape also closes it */
   var scrim = document.getElementById('scrim'), menuBtn = document.getElementById('menu-btn');
