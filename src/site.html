@@ -756,14 +756,14 @@ body.petals-on .petals{display:block}
 
   /* guest version (both days or July 10 only) is baked into <body data-version> when the site is built; see build.py */
 
-  /* ---- RSVP: each submission goes to the RSVP Apps Script web app (tools/rsvp-apps-script.gs), which adds a row to the
+  /* ---- RSVP: each submission goes to the shared contact/RSVP Apps Script web app (see tools/rsvp-apps-script.gs), which adds a row to the
           "RSVP Responses" tab. Empty = preview mode. The celebrations shown follow the site version (both days, or July 10 only). ---- */
-  var RSVP_ENDPOINT = '';
+  var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz9E4i3IMQa5WUAarPl91MjwRv21J3Pm8rd_PwzCGgXkm-EpGxwp-bIQ430piA1Jlzp/exec';
   var EVS = body.dataset.version === 'both' ? ['jewish', 'haldi', 'hindu'] : ['haldi', 'hindu'];
-  var WHEN = {jewish: 'Friday, July 9, 2027 \u00b7 5:00 PM', haldi: 'Saturday, July 10, 2027 \u00b7 10:00 AM', hindu: 'Saturday, July 10, 2027 \u00b7 4:45 PM'};
+  var WHEN = {jewish: 'Friday, July 9, 2027\n5:00 PM arrival, 5:30 PM ceremony', haldi: 'Saturday, July 10, 2027\n10:00 AM', hindu: 'Saturday, July 10, 2027\n4:15 PM arrival, 4:45 PM ceremony'};
   var rAns = document.getElementById('rsvp-answers'), rDone = document.getElementById('rsvp-done'), rSendErr = document.getElementById('rsvp-send-error');
   if (!RSVP_ENDPOINT) document.getElementById('rsvp-preview-note').hidden = false;
-  rAns.querySelectorAll('[data-when]').forEach(function(el){ el.textContent = WHEN[el.dataset.when] || ''; });
+  rAns.querySelectorAll('[data-when]').forEach(function(el){ el.style.whiteSpace = 'pre-line'; el.textContent = WHEN[el.dataset.when] || ''; });
   function syncIfYes(){
     rAns.querySelectorAll('.if-yes').forEach(function(box){ box.hidden = !(rAns.elements[box.dataset.for] && rAns.elements[box.dataset.for].value === 'Yes'); });
   }
@@ -774,7 +774,7 @@ body.petals-on .petals{display:block}
   rAns.addEventListener('submit', function(e){
     e.preventDefault(); rSendErr.hidden = true;
     var name = rAns.elements.guest_name.value.trim().replace(/\s+/g, ' ');
-    var data = {name: name, site_version: {one: 'July 10 only'}[body.dataset.version] || 'Both days', website: rAns.elements.website.value};
+    var data = {form: 'rsvp', name: name, site_version: {one: 'July 10 only'}[body.dataset.version] || 'Both days', website: rAns.elements.website.value};
     var missing = name.length < 2;
     EVS.forEach(function(ev){
       var att = rAns.elements[ev + '_attending'].value;
