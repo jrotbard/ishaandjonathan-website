@@ -120,6 +120,16 @@ a.pill:hover{background:var(--btn);color:var(--btn-ink) !important}
 .split-main{display:grid;gap:0}
 .ev .sec-head{margin-bottom:6px}
 /* schedule: buttons that jump down to each celebration; the page still scrolls normally */
+/* ride buttons on Travel & Stay: three equal filled buttons, then the shuttle as the outlined backup */
+.rides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:660px;margin:34px auto 0}
+.ride{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 14px;box-sizing:border-box;border:1px solid var(--btn);border-radius:999px;background:var(--btn);color:var(--btn-ink) !important;font-family:var(--ivy);font-size:13px;line-height:1.3;letter-spacing:.16em;text-align:center;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 3px var(--btn),inset 0 0 0 4px rgba(255,251,245,.55),0 10px 20px -12px rgba(84,53,85,.6);transition:transform .2s,background .2s,box-shadow .2s}
+.ride:hover,.ride:focus-visible{background:#A85706;border-color:#A85706;box-shadow:inset 0 0 0 3px #A85706,inset 0 0 0 4px rgba(255,251,245,.75),0 14px 24px -12px rgba(84,53,85,.7);transform:translateY(-2px)}
+.ride.alt{grid-column:1/-1;background:var(--paper);color:var(--btn) !important;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(192,102,11,.35)}
+.ride.alt:hover,.ride.alt:focus-visible{background:var(--btn);border-color:var(--btn);color:var(--btn-ink) !important;box-shadow:inset 0 0 0 3px var(--btn),inset 0 0 0 4px rgba(255,251,245,.55)}
+.taxi-info{grid-column:1/-1;margin:0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.taxi-info[hidden]{display:none}
+@media (max-width:560px){.rides{grid-template-columns:1fr;max-width:320px}}
+@media (prefers-reduced-motion:reduce){.ride{transition:none}.ride:hover,.ride:focus-visible{transform:none}}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px auto 0}
 .jump button{padding:11px 22px;border:1px solid var(--btn);border-radius:999px;background:transparent;color:var(--btn);font-family:var(--ivy);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .jump button:hover,.jump button:focus-visible{background:var(--btn);color:var(--btn-ink)}
@@ -545,9 +555,13 @@ body.petals-on .petals{display:block}
             <div class="col"><p class="k">Haldi &amp; Mehendi Brunch</p><p>Guests are welcome to drive or take a rideshare. Valet will not be available, and parking is a 5-minute walk from the venue. Transportation will not be provided. Skylands Manor will be closed between the Haldi &amp; Mehendi and the Hindu Ceremony, so guests attending both should plan to return to the hotel or elsewhere in between.</p></div>
             <div class="col"><p class="k">Hindu Ceremony &amp; Reception</p><p>Guests are welcome to drive or take a rideshare to Skylands Manor, and valet will be available. For the end of the night, please book a rideshare in advance, or reserve a seat on our shuttle back to the Crowne Plaza Suffern-Mahwah when you RSVP.</p></div>
           </div>
-          <p class="center"><a class="pill" href="#rsvp">Reserve your shuttle seat</a></p>
-          <p class="center"><a class="pill" href="https://www.uber.com/us/en/ride/how-it-works/reserve/" target="_blank" rel="noopener">Book an Uber</a> <a class="pill" href="https://www.lyft.com/rider" target="_blank" rel="noopener">Book a Lyft</a></p>
-          <p class="center">Local taxi (reserve ahead): Mahwah Taxi &amp; Limo, <a href="tel:+19738998003">(973) 899-8003</a> <span class="fixme">[Reconcile: call to confirm the number and late-night pickups at Skylands Manor]</span></p>
+          <div class="rides">
+            <a class="ride" href="https://www.uber.com/us/en/ride/how-it-works/reserve/" target="_blank" rel="noopener">Book an Uber</a>
+            <a class="ride" href="https://www.lyft.com/rider" target="_blank" rel="noopener">Book a Lyft</a>
+            <button type="button" class="ride" id="taxi-btn" aria-expanded="false" aria-controls="taxi-info">Book a taxi</button>
+            <p class="taxi-info" id="taxi-info" hidden>Local taxi (reserve ahead): Mahwah Taxi &amp; Limo, <a href="tel:+19738998003">(973) 899-8003</a> <span class="fixme">[Reconcile: call to confirm the number and late-night pickups at Skylands Manor]</span></p>
+            <a class="ride alt" href="#rsvp">Reserve your shuttle seat</a>
+          </div>
         </section>
       </article>
     </div>
@@ -779,6 +793,10 @@ body.petals-on .petals{display:block}
   });
 
   /* schedule jump buttons: smooth scroll to the celebration (no hash change, so the page router is not involved) */
+  /* "Book a taxi" shows and hides the taxi number */
+  var taxiBtn = document.getElementById('taxi-btn'), taxiInfo = document.getElementById('taxi-info');
+  taxiBtn.addEventListener('click', function(){ taxiInfo.hidden = !taxiInfo.hidden; taxiBtn.setAttribute('aria-expanded', String(!taxiInfo.hidden)); });
+
   document.querySelectorAll('[data-jump]').forEach(function(b){
     b.addEventListener('click', function(){
       var t = document.getElementById(b.dataset.jump);
