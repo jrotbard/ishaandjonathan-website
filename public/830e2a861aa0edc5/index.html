@@ -327,6 +327,13 @@ body.petals-on .petals{display:block}
   .petals{display:none !important}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important}
 }
+/* every standard button shares the ride-button look: solid marigold, thin inner line, soft shadow */
+.pill:not(.is-off),.jump button,.submit{border:1px solid var(--btn);border-radius:999px;background:var(--btn);color:var(--btn-ink) !important;font-family:var(--ivy);font-size:13px;line-height:1.3;letter-spacing:.16em;text-align:center;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 3px var(--btn),inset 0 0 0 4px rgba(255,251,245,.55),0 10px 20px -12px rgba(84,53,85,.6);transition:transform .2s,background .2s,box-shadow .2s}
+.pill:not(.is-off):hover,.jump button:hover,.submit:hover,.pill:not(.is-off):focus-visible,.jump button:focus-visible,.submit:focus-visible{background:#A85706;border-color:#A85706;box-shadow:inset 0 0 0 3px #A85706,inset 0 0 0 4px rgba(255,251,245,.75),0 14px 24px -12px rgba(84,53,85,.7);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.pill:not(.is-off),.jump button,.submit{transition:none}.pill:not(.is-off):hover,.jump button:hover,.submit:hover,.pill:not(.is-off):focus-visible,.jump button:focus-visible,.submit:focus-visible{transform:none}}
+.pill:not(.is-off){padding:14px 24px;margin:8px 10px 4px 0}
+.jump button{padding:15px 24px}
+.submit{padding:18px 36px}
 </style>
 </head>
 <body data-page="home" data-version="both">
