@@ -759,6 +759,15 @@ body.petals-on .petals{display:block}
 
   /* guest version (both days or July 10 only) is baked into <body data-version> when the site is built; see build.py */
 
+  /* If this guest's access was changed in the "Website Logins" tab, send them to the right version, even from a bookmark. */
+  try {
+    var guest = JSON.parse(localStorage.getItem('ij-guest') || 'null'), here = (location.pathname.match(/\/([0-9a-f]{16})\//) || [])[1];
+    if (guest && guest.name && guest.key && here) fetch('https://script.google.com/macros/s/AKfycbz9E4i3IMQa5WUAarPl91MjwRv21J3Pm8rd_PwzCGgXkm-EpGxwp-bIQ430piA1Jlzp/exec', {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({form: 'login', check: true, name: guest.name, key: guest.key})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (j && j.ok && /^[0-9a-f]{16}$/.test(j.key) && j.key !== here) location.replace('../' + j.key + '/' + location.hash); })
+      .catch(function(){});
+  } catch (x) {}
+
   /* ---- RSVP: each submission goes to the shared contact/RSVP Apps Script web app (see tools/rsvp-apps-script.gs), which adds a row to the
           "RSVP Responses" tab. Empty = preview mode. The celebrations shown follow the site version (both days, or July 10 only). ---- */
   var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz9E4i3IMQa5WUAarPl91MjwRv21J3Pm8rd_PwzCGgXkm-EpGxwp-bIQ430piA1Jlzp/exec';
